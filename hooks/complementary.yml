@@ -1,0 +1,25 @@
+# El identificador de cada carrera determina su URL bajo /ot/.
+# Las áreas sin enlaces se omiten, igual que las carreras sin material.
+licenciatura-en-matematicas:
+  name: Licenciatura en Matemáticas
+  description: Álgebra, geometría, topología y análisis.
+  legacy_anchors: [algebra, geometria]
+  areas:
+    Álgebra:
+      - name: Álgebra con Software
+        drive: https://drive.google.com/drive/folders/12QDa8GjTIz2plUVO8kWvypsGkeGQfWXn?usp=sharing
+      - name: Teoría de Números
+        drive: https://drive.google.com/drive/folders/1wKMHdtqVO7T2GEV56-sPActK6crzsl3b?usp=sharing
+      - name: Teoría de Grupos
+        drive: https://drive.google.com/drive/folders/1uI2S_GtfKq86VQY6p2DOie-h1D0Z5_0A?usp=sharing
+      - name: Teoría de Galois
+        drive: https://drive.google.com/drive/folders/1vlV-GeE4wLX1XQYJzVVar-MtHY1V8jup?usp=sharing
+    Geometría:
+      - name: Geometría Diferencial
+        drive: https://drive.google.com/drive/folders/18W9pyTceZlfPXgtQafo_bP7yR-biq1wZ?usp=sharing
+    Topología:
+      - name: Topología
+        drive: https://drive.google.com/drive/folders/1KaCkyVKjUnnN9bardVTQoiJZ3N2USs3C?usp=sharing
+    Análisis: []
+    Lógica y fundamentos: []
+    Matemática discreta: []

@@ -8,6 +8,8 @@
 plans:
   a121.md:
     title: Malla 2021
+    view:
+      hide_semesters: [12]
     semesters:
       1:
         - {id: fisica-i, name: Física I, material: 'a121.md#Física I'}

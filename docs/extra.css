@@ -322,6 +322,32 @@ body[data-md-color-scheme] {
 .wiki-directory-list { border-top: 1px solid var(--wiki-border); }
 .wiki-directory-list li { border-bottom: 1px solid var(--wiki-border); }
 
+.wiki-complementary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+  margin-top: 20px;
+}
+.wiki-complementary-area {
+  border: 1px solid var(--wiki-border);
+  border-radius: var(--wiki-radius);
+  background: var(--wiki-surface);
+}
+.md-typeset .wiki-complementary-area h2 { margin: 0; padding: 14px 16px 0; }
+.md-typeset .wiki-complementary-count {
+  display: block;
+  margin: 4px 0 0;
+  color: var(--wiki-muted);
+  font-size: 14px;
+}
+.wiki-complementary-area > .wiki-complementary-count { padding: 0 16px 11px; }
+.wiki-complementary-area .wiki-directory-list li:last-child { border-bottom: 0; }
+.wiki-complementary-area .wiki-directory-list li:last-child a {
+  border-radius: 0 0 var(--wiki-radius) var(--wiki-radius);
+}
+.wiki-complementary-area .wiki-directory-link:focus-visible { outline-offset: -3px; }
+
 .wiki-electives { display: grid; gap: 10px; margin-top: 20px; }
 .wiki-elective-area { padding: 13px 16px 8px; }
 .wiki-elective-area h2 { margin: 0 0 6px; }
@@ -365,6 +391,7 @@ body[data-md-color-scheme] {
   .wiki-welcome img { width: 104px; margin-bottom: 10px; }
   .md-typeset .wiki-welcome h1 { margin-bottom: 7px; font-size: 36px; }
   .wiki-home-grid, .curriculum-grid { grid-template-columns: minmax(0, 1fr); }
+  .wiki-complementary-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .wiki-home-grid { gap: 8px; }
   .md-typeset a.wiki-home-card { min-height: 68px; padding: 9px 13px; }
   .wiki-card-title { font-size: 18px; }

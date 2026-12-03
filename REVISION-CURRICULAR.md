@@ -16,11 +16,12 @@ pública.
 ## Balance
 
 El balance refleja lo que muestra la wiki. Las casillas genéricas de
-Complementarios y Electivos no se muestran en ninguna de las dos mallas.
+Complementarios y Electivos no se muestran en ninguna de las dos mallas. El
+semestre 12 se conserva en los datos de la malla 2021, pero no se muestra.
 
 | Alcance | Propio / registrado | Reutilizado | Sin material | Total |
 | --- | ---: | ---: | ---: | ---: |
-| 2021: semestres 1–12 | 46 | 0 | 2 | 48 |
+| 2021: semestres 1–11 | 46 | 0 | 1 | 47 |
 | 2025: semestres 1–10 | 1 | 32 | 10 | 43 |
 
 **Material propio 2025:** Introducción a la Innovación en Ingeniería (500151,

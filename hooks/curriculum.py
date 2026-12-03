@@ -8,6 +8,8 @@ from pathlib import Path
 import yaml
 from markdown.extensions.toc import slugify
 from mkdocs.exceptions import PluginError
+from mkdocs.plugins import event_priority
+from mkdocs.structure.files import File
 
 
 SEMESTER = re.compile(r"## \*\*:calendar: Semestre ([12])\*\*")
@@ -64,6 +66,67 @@ def course_list(courses, directory=False):
             card = f'<div class="wiki-course-row wiki-course-unavailable">{title}</div>'
         items.append(f"<li>{card}</li>")
     return f'<ul class="{list_class}">\n' + "\n".join(items) + "\n</ul>"
+
+
+def complementary_catalog():
+    """Load the nonempty careers and areas and keep exact Drive destinations."""
+    catalog_path = Path(__file__).with_name("complementary.yml")
+    data = yaml.safe_load(catalog_path.read_text(encoding="utf-8")) or {}
+    catalog = {}
+    for slug, career in data.items():
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
+            raise PluginError(f"Identificador de carrera no válido: {slug}")
+        areas = {}
+        for name, courses in career["areas"].items():
+            available = []
+            for course in courses:
+                url = course.get("drive")
+                if not url:
+                    continue
+                if not re.fullmatch(r"https://drive\.google\.com/drive/folders/[^)\s]+", url):
+                    raise PluginError(f"Enlace a Drive no válido en {name}: {course['name']}")
+                available.append((course["name"], url))
+            if available:
+                areas[name] = available
+        if areas:
+            catalog[f"ot/{slug}.md"] = {**career, "areas": areas}
+    return catalog
+
+
+def course_count(count):
+    return f"{count} asignatura" if count == 1 else f"{count} asignaturas"
+
+
+def complementary_directory(page, files):
+    cards = []
+    for path, career in complementary.items():
+        href = escape(files.get_file_from_path(path).url_relative_to(page.file))
+        slug = Path(path).stem
+        aliases = "".join(f'<span id="{escape(anchor)}"></span>' for anchor in career.get("legacy_anchors", []))
+        count = sum(len(courses) for courses in career["areas"].values())
+        cards.append(
+            f'<a class="wiki-home-card" id="{slug}" href="{href}">'
+            f'<span>{aliases}<span class="wiki-card-title">{escape(career["name"])}</span>\n'
+            f'<span class="wiki-card-description">{escape(career["description"])}</span>\n'
+            f'<span class="wiki-complementary-count">{course_count(count)} con material</span></span>\n'
+            '<span class="wiki-arrow" aria-hidden="true" data-search-exclude>→</span></a>'
+        )
+    if not cards:
+        return '<p class="wiki-note">No hay carreras con material disponible.</p>'
+    return '<nav class="wiki-complementary-grid" aria-label="Carreras">\n' + "\n".join(cards) + "\n</nav>"
+
+
+def complementary_areas(career):
+    areas = []
+    for name, courses in career["areas"].items():
+        heading = slugify(name, "-")
+        areas.append(
+            f'<section class="wiki-complementary-area" aria-labelledby="{escape(heading)}">\n'
+            f'<h2 id="{escape(heading)}">{escape(name)}</h2>\n'
+            f'<p class="wiki-complementary-count">{course_count(len(courses))}</p>\n'
+            f'{course_list(courses, directory=True)}</section>'
+        )
+    return '<div class="wiki-complementary-grid">\n' + "\n".join(areas) + "\n</div>"
 
 
 def semester_grid(year, semesters, *, legacy=False, orientations=None, summer=None):
@@ -126,8 +189,9 @@ def plan_content(plan, resource_from):
             resolved.append((course["name"], resource_from(reference) if reference else None))
         return resolved
 
-    semesters = plan["semesters"]
     view = plan.get("view", {})
+    hidden_semesters = set(view.get("hide_semesters", []))
+    semesters = {number: courses for number, courses in plan["semesters"].items() if number not in hidden_semesters}
     orientations = plan.get("orientations", {}) if view.get("show_orientations", True) else {}
     summer = plan.get("summer", {}) if view.get("show_summer", True) else {}
     registered_years = {(number + 1) // 2 for number in semesters} | summer.keys()
@@ -166,7 +230,8 @@ def replace_course_runs(markdown, path, directory=False):
 
 
 def on_config(config, **kwargs):
-    global curriculum, plan_2021
+    global curriculum, plan_2021, complementary
+    complementary = complementary_catalog()
     curriculum = yaml.safe_load(Path(__file__).with_suffix(".yml").read_text(encoding="utf-8"))
     for path, plan in curriculum["plans"].items():
         groups = [
@@ -182,6 +247,15 @@ def on_config(config, **kwargs):
             by_id[course["id"]] = course
         if path == "a121.md":
             plan_2021 = by_id
+
+
+@event_priority(50)  # Register generated pages before htmlproofer indexes the routes.
+def on_files(files, *, config, **kwargs):
+    for path, career in complementary.items():
+        if files.get_file_from_path(path):
+            raise PluginError(f"La ruta generada para Material complementario ya existe: {path}")
+        files.append(File.generated(config, path, content=f"# {career['name']}\n"))
+    return files
 
 
 def on_page_markdown(markdown, *, page, files, **kwargs):
@@ -234,15 +308,12 @@ def on_page_markdown(markdown, *, page, files, **kwargs):
 
     if path == "ot.md":
         page.meta["title"] = "Material complementario"
-        replacements = {
-            "# :material-bookshelf: Otros": "# Material complementario\n\n"
-                                              '<span id="otros"></span>\n\n' + DRIVE_NOTE,
-            "## **:material-school: Licenciatura en Matemáticas**": "## Licenciatura en Matemáticas",
-            "### **Algebra**": "### Álgebra",
-            "### **Geometria**": "### Geometría",
-        }
-        text = "\n".join(replacements.get(line.strip(), line) for line in markdown.splitlines())
-        return replace_course_runs(text.replace("\n---\n", "\n"), path, directory=True)
+        return markdown.rstrip() + "\n\n" + complementary_directory(page, files)
+
+    if path in complementary:
+        career = complementary[path]
+        page.meta.update(title=career["name"], wiki_parent={"path": "ot/", "title": "Material complementario"})
+        return markdown.rstrip() + "\n\n" + DRIVE_NOTE + "\n\n" + complementary_areas(career)
 
     if path.startswith("electivos/") and path != "electivos/index.md":
         first, _, body = markdown.partition("\n")
