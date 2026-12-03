@@ -17,6 +17,9 @@ con su licencia OFL; no requiere peticiones a Google Fonts al navegar.
   `a121.md#Cálculo I`. Con `equivalent` se referencia el ID de la asignatura 2021
   que la tabla vincula directamente. El material propio, si existe, tiene
   prioridad. Las asignaturas sin recurso siguen apareciendo en su semestre.
+- `reuse` permite compartir material de 2021 por decisión editorial sin
+  declarar una convalidación; `link_equivalent: false` conserva una equivalencia
+  sin reutilizar su enlace. `view` controla qué años y bloques se muestran.
 - Las rutas `a2/` a `a6/` conservan el material histórico. La búsqueda indexa
   las páginas de las mallas en lugar de duplicar esas vistas de archivo.
 - Las rutas de electivos siguen bajo `electivos/`. Las categorías sin registros

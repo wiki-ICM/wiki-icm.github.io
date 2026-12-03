@@ -2,6 +2,7 @@
 # Los id son internos a cada plan. «material» referencia el nombre exacto de
 # una entrada de docs/, única fuente de la URL. «equivalent» referencia un id
 # de 2021 que la tabla de convalidaciones vincula directamente con el curso.
+# «reuse» comparte material de un curso 2021 sin afirmar una convalidación.
 # Las casillas genéricas marcadas como «slot» se conservan por trazabilidad,
 # pero no se muestran en las mallas de la wiki.
 plans:
@@ -94,18 +95,22 @@ plans:
 
   a125.md:
     title: Malla 2025
+    view:
+      hide_years: [6]
+      show_orientations: false
+      show_summer: false
     semesters:
       1:
-        - {id: calculo-i, name: Cálculo I}
-        - {id: algebra-i, name: Álgebra I}
-        - {id: fisica-i, name: Física I}
-        - {id: quimica-i, name: Química General I}
-        - {id: trm-i, name: Taller I de Razonamiento Matemático}
+        - {id: calculo-i, name: Cálculo I, reuse: calculo-i}
+        - {id: algebra-i, name: Álgebra I, reuse: algebra-i}
+        - {id: fisica-i, name: Física I, reuse: fisica-i}
+        - {id: quimica-i, name: Química General I, reuse: quimica-i}
+        - {id: trm-i, name: Taller I de Razonamiento Matemático, reuse: trm-i}
       2:
-        - {id: calculo-ii, name: Cálculo II}
-        - {id: algebra-ii, name: Álgebra II}
-        - {id: fisica-ii, name: Física II}
-        - {id: quimica-ii, name: Química General II}
+        - {id: calculo-ii, name: Cálculo II, reuse: calculo-ii}
+        - {id: algebra-ii, name: Álgebra II, reuse: algebra-ii}
+        - {id: fisica-ii, name: Física II, reuse: fisica-ii}
+        - {id: quimica-ii, name: Química General II, reuse: quimica-ii}
         - {id: innovacion, name: Introducción a la Innovación en Ingeniería, material: 'a125.md#Introduccion a la Innovacion'}
       3:
         - {id: calculo-iii, name: Cálculo III, equivalent: calculo-iii}
@@ -118,19 +123,19 @@ plans:
         - {id: calculo-iv, name: Cálculo IV, equivalent: calculo-iv}
         - {id: numerico-i, name: Análisis Numérico I}
         - {id: ed-ii, name: Ecuaciones Diferenciales II, equivalent: ed-ii}
-        - {id: trm-ii, name: Taller II de Razonamiento Matemático, equivalent: trm-ii}
+        - {id: trm-ii, name: Taller II de Razonamiento Matemático, equivalent: trm-ii, link_equivalent: false}
         - {id: ingles-ii, name: Inglés Comunicativo II Nivel Básico Alto, equivalent: ingles-ii}
       5:
         - {id: real-i, name: 'Análisis Real I: Espacios Métricos', equivalent: real-i}
         - {id: optimizacion-i, name: 'Optimización I: Optimización Lineal', equivalent: optimizacion-i}
-        - {id: termodinamica, name: Termodinámica}
-        - {id: probabilidades, name: Probabilidades}
+        - {id: termodinamica, name: Termodinámica, reuse: termodinamica}
+        - {id: probabilidades, name: Probabilidades, reuse: probabilidades}
         - {id: ingles-iii, name: Inglés Comunicativo III Nivel Preintermedio, equivalent: ingles-iii}
         - {id: formacion-integral-5, name: Complementario Formación Integral (2 créditos), slot: complementary}
       6:
         - {id: real-ii, name: 'Análisis Real II: Medida e Integración', equivalent: real-ii}
         - {id: estructuras-discretas, name: Estructuras Discretas, equivalent: algebra-iv}
-        - {id: electromagnetismo, name: Electromagnetismo Ingeniería}
+        - {id: electromagnetismo, name: Electromagnetismo Ingeniería, reuse: electromagnetismo}
         - {id: inferencia-regresion, name: Inferencia Estadística y Regresión}
         - {id: numerico-ii, name: Análisis Numérico II, equivalent: numerico-iii}
       7:
@@ -140,7 +145,7 @@ plans:
         - {id: electivo-7, name: Electivo (opción libre), slot: elective}
         - {id: economia, name: Economía, equivalent: economia}
       8:
-        - {id: numerico-iii, name: Análisis Numérico III}
+        - {id: numerico-iii, name: Análisis Numérico III, reuse: elementos-finitos}
         - {id: optimizacion-ii, name: 'Optimización II: Optimización No Lineal', equivalent: optimizacion-ii}
         - {id: medio-continuo, name: Introducción a la Mecánica del Medio Continuo}
         - {id: modelos-lineales, name: Modelos Lineales}
@@ -148,7 +153,7 @@ plans:
       9:
         - {id: taller-innovacion, name: Taller Innovación en Ingeniería Matemática, equivalent: taller-ii}
         - {id: electivo-9a, name: Electivo (opción libre), slot: elective}
-        - {id: orientacion-1, name: Obligatorio 1 de Orientación}
+        - {id: orientacion-1, name: Obligatorio 1 de Orientación, hidden: true}
         - {id: electivo-9b, name: Electivo (opción libre), slot: elective}
         - {id: proyectos, name: Formulación y Evaluación de Proyectos, equivalent: proyectos}
         - {id: sustentabilidad, name: Introducción a la Sustentabilidad en Ingeniería, equivalent: ambientales}

@@ -12,7 +12,7 @@ from mkdocs.exceptions import PluginError
 
 SEMESTER = re.compile(r"## \*\*:calendar: Semestre ([12])\*\*")
 COURSE = re.compile(
-    r"\[:[\w-]+: ([^\]]+)\]"
+    r"\[(?::[\w-]+:\s+)?([^\]]+)\]"
     r"\((https://drive\.google\.com/drive/folders/[^)\s]+)\)"
     r"\{\s*\.course-link\s*\}"
 )
@@ -109,20 +109,29 @@ def plan_content(plan, resource_from):
     def resolve(courses):
         resolved = []
         for course in courses:
-            if course.get("slot") in {"complementary", "elective"}:
+            if course.get("hidden") or course.get("slot") in {"complementary", "elective"}:
                 continue
             equivalent = course.get("equivalent")
             target = plan_2021.get(equivalent) if equivalent else None
             if equivalent and target is None:
                 raise PluginError(f"No se encontró la equivalencia 2021 de {course['id']}: {equivalent}")
+            reuse = course.get("reuse")
+            if reuse:
+                target = plan_2021.get(reuse)
+                if not target or not target.get("material"):
+                    raise PluginError(f"No se encontró el material 2021 asignado a {course['id']}: {reuse}")
+            elif not course.get("link_equivalent", True):
+                target = None
             reference = course.get("material") or (target and target.get("material"))
             resolved.append((course["name"], resource_from(reference) if reference else None))
         return resolved
 
     semesters = plan["semesters"]
-    orientations = plan.get("orientations", {})
-    summer = plan.get("summer", {})
-    years = sorted({(number + 1) // 2 for number in semesters} | summer.keys())
+    view = plan.get("view", {})
+    orientations = plan.get("orientations", {}) if view.get("show_orientations", True) else {}
+    summer = plan.get("summer", {}) if view.get("show_summer", True) else {}
+    registered_years = {(number + 1) // 2 for number in semesters} | summer.keys()
+    years = sorted(registered_years - set(view.get("hide_years", [])))
     panels = [
         semester_grid(
             year,

@@ -7,27 +7,39 @@ añadieron al sitio.
 
 La ubicación de cada curso sigue su **malla**, no la columna «Semestre» de la
 tabla de convalidaciones. Cinco filas que la tabla agrupa en el 7 aparecen en
-el 8 de la malla 2025. Las dos prácticas se muestran como estivales, sin
-numerarlas como semestres. La indicación de licenciatura es un hito, no una
-asignatura. Las ocho asignaturas de orientación que nombra la tabla se muestran
-como opciones documentadas sin sustituir las casillas del plan ni implicar que
-se deben cursar las ocho.
+el 8 de la malla 2025. La vista 2025 muestra hasta quinto año y omite los
+períodos estivales, las listas de asignaturas de orientación y el cupo
+«Obligatorio 1 de Orientación». Las asignaturas y los períodos omitidos se
+conservan en la fuente de datos, no en la vista pública.
 
 ## Balance
 
-El balance refleja las casillas de los PDF. La wiki omite las casillas genéricas
-de Complementarios y Electivos: nueve de la malla 2021 y siete de la 2025. Las
-casillas se conservan en la fuente de datos para poder cotejarlas con los PDF.
+El balance refleja lo que muestra la wiki. Las casillas genéricas de
+Complementarios y Electivos no se muestran en ninguna de las dos mallas.
 
 | Alcance | Propio / registrado | Reutilizado | Sin material | Total |
 | --- | ---: | ---: | ---: | ---: |
-| 2021: casillas de los semestres 1–12 | 46 | 0 | 11 | 57 |
-| 2025: casillas de los semestres 1–11 | 1 | 20 | 33 | 54 |
-| 2025: prácticas estivales | 0 | 0 | 2 | 2 |
-| 2025: opciones de orientación documentadas | 0 | 5 | 3 | 8 |
+| 2021: semestres 1–12 | 46 | 0 | 2 | 48 |
+| 2025: semestres 1–10 | 1 | 32 | 12 | 45 |
 
 **Material propio 2025:** Introducción a la Innovación en Ingeniería (500151,
 semestre 2), con la carpeta ya registrada en `docs/a125.md`.
+
+## Material compartido por solicitud editorial
+
+Estos enlaces reutilizan carpetas de la Wiki; no constituyen afirmaciones de
+equivalencia académica:
+
+- Primer año: Cálculo I y II, Álgebra I y II, Física I y II, Química General I
+  y II, y Taller I de Razonamiento Matemático usan sus carpetas de 2021.
+  Introducción a la Innovación conserva su carpeta propia.
+- Termodinámica, Probabilidades y Electromagnetismo usan las carpetas
+  ya registradas para esos cursos.
+- Análisis Numérico III de 2025 apunta a **Elementos Finitos** de 2021.
+  La tabla de convalidaciones también exige Análisis Numérico III de 2021;
+  el enlace de la Wiki no representa esa convalidación combinada.
+- Taller II de Razonamiento Matemático de 2025 queda sin enlace por solicitud
+  editorial, aunque la tabla documenta una convalidación directa.
 
 ## Equivalencias directas que reutilizan material
 
@@ -42,7 +54,6 @@ registrada la URL original. No se publicaron ni copiaron las carpetas.
 | 3 | 503203 Programación | 503201 Lenguaje de Programación | 1 | `a2.md` |
 | 4 | 525252 Cálculo IV | 525212 Cálculo IV | 1 | `a2.md` |
 | 4 | 525523 Ecuaciones Diferenciales II | 525222 Ecuaciones Diferenciales II | 1 | `a2.md` |
-| 4 | 525255 Taller II de Razonamiento Matemático | 525043 Taller II de Razonamiento Matemático | 1 | `a121.md` |
 | 5 | 525303 Análisis Real I: Espacios Métricos | 525301 Análisis Real I: Topología Elemental y Espacios Métricos | 1 | `a3.md` |
 | 5 | 525304 Optimización I | 525351 Optimización I | 1 | `a3.md` |
 | 6 | 525353 Análisis Real II | 525302 Análisis Real II | 1 | `a3.md` |
@@ -56,40 +67,23 @@ registrada la URL original. No se publicaron ni copiaron las carpetas.
 | 9 | 525504 Taller Innovación en Ingeniería Matemática | 525490 Taller II: Modelación y Aplicaciones Matemáticas | 2 | `a4.md` |
 | 9 | 554150 Introducción a la Sustentabilidad en Ingeniería | 544555 Introducción a Ciencias Ambientales | 2 | `a6.md` |
 | 9 | 580703 Formulación y Evaluación de Proyectos | 546102 Formulación y Evaluación de Proyectos | 2 | `a4.md` |
-| 9, orientación | 525505 Análisis Funcional II: Distribuciones y Espacios de Sobolev | 525402 Análisis Funcional II: Distribuciones y Aplicaciones II | 2 | `electivos/obligatorios/num.md` |
-| 9, orientación | 525508 Análisis Convexo | 525480 Análisis Convexo | 2 | `electivos/obligatorios/opti.md` |
-| 9, orientación | 525515 Teoría de Grafos | 525141 Teoría de Grafos | 2 | `electivos/obligatorios/discreta.md` |
 | 10 | 525566 Taller Modelación de Procesos Industriales | 525590 Taller III: Procesos Industriales | 2 | `a5.md` |
-| 10, orientación | 525577 Ecuaciones Diferenciales Parciales y Aplicaciones I | 525501 Ecuaciones Diferenciales Parciales y Aplicaciones I | 2 | `electivos/obligatorios/num.md` |
-| 10, orientación | 525578 Cálculo de Variaciones y Control Óptimo | 525571 Cálculo de Variaciones y Control Óptimo | 2 | `electivos/obligatorios/opti.md` |
 
 ## Malla 2025: entradas sin material
 
 | Semestre o período | Asignaturas o casillas sin material |
 | --- | --- |
-| 1 | Cálculo I; Álgebra I; Física I; Química General I; Taller I de Razonamiento Matemático |
-| 2 | Cálculo II; Álgebra II; Física II; Química General II |
-| 3 | Álgebra III; Inglés Comunicativo I Nivel Básico; Complementario Formación Integral (2 créditos) |
-| 4 | Análisis Numérico I; Inglés Comunicativo II Nivel Básico Alto |
-| 5 | Termodinámica; Probabilidades; Inglés Comunicativo III Nivel Preintermedio; Complementario Formación Integral (2 créditos) |
-| 6 | Electromagnetismo Ingeniería; Inferencia Estadística y Regresión |
-| 7 | Electivo (opción libre); Economía |
-| 8 | Análisis Numérico III; Introducción a la Mecánica del Medio Continuo; Modelos Lineales |
-| 9 | Dos electivos de opción libre; Obligatorio 1 de Orientación |
-| 10 | Proyecto de Memoria de Título; Obligatorio 2 de Orientación; dos electivos de opción libre |
-| 11 | Memoria de Título |
-| Estival | Práctica Profesional 1 y 2 |
-| Orientación, 9 | Series Cronológicas |
-| Orientación, 10 | Muestreo y Encuestas; Algoritmos de aproximación, heurísticas y aplicaciones |
+| 3 | Álgebra III; Inglés Comunicativo I Nivel Básico |
+| 4 | Análisis Numérico I; Taller II de Razonamiento Matemático; Inglés Comunicativo II Nivel Básico Alto |
+| 5 | Inglés Comunicativo III Nivel Preintermedio |
+| 6 | Inferencia Estadística y Regresión |
+| 7 | Economía |
+| 8 | Introducción a la Mecánica del Medio Continuo; Modelos Lineales |
+| 10 | Proyecto de Memoria de Título; Obligatorio 2 de Orientación |
 
-- El primer año no aparece en la tabla de convalidaciones salvo Innovación;
-  los nombres coincidentes de las dos mallas no bastan para reutilizar enlaces.
 - Quedaron sin enlace las convalidaciones que requieren dos cursos previos:
-  Álgebra III, Análisis Numérico I, Inferencia Estadística y Regresión, Análisis
-  Numérico III e Introducción a la Mecánica del Medio Continuo.
-- Termodinámica, Probabilidades, Electromagnetismo y Series Cronológicas se
-  declaran iguales a los del **plan 2010**, no se documenta en la tabla una
-  convalidación directa con el plan 2021. No se reutilizó su material.
+  Álgebra III, Análisis Numérico I, Inferencia Estadística y Regresión e
+  Introducción a la Mecánica del Medio Continuo.
 - Modelos Lineales y Proyecto de Memoria de Título figuran como no convalidables.
   El enlace homónimo de Modelos Lineales se conserva en el directorio de
   electivos: no está confirmado como carpeta propia del curso 2025.
