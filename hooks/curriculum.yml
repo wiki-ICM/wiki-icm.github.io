@@ -159,8 +159,8 @@ plans:
         - {id: sustentabilidad, name: Introducción a la Sustentabilidad en Ingeniería, equivalent: ambientales}
       10:
         - {id: taller-modelacion, name: Taller Modelación de Procesos Industriales, equivalent: taller-iii}
-        - {id: proyecto-titulo, name: Proyecto de Memoria de Título}
-        - {id: orientacion-2, name: Obligatorio 2 de Orientación}
+        - {id: proyecto-titulo, name: Proyecto de Memoria de Título, hidden: true}
+        - {id: orientacion-2, name: Obligatorio 2 de Orientación, hidden: true}
         - {id: electivo-10a, name: Electivo (opción libre), slot: elective}
         - {id: electivo-10b, name: Electivo (opción libre), slot: elective}
       11:

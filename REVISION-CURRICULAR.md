@@ -8,9 +8,10 @@ añadieron al sitio.
 La ubicación de cada curso sigue su **malla**, no la columna «Semestre» de la
 tabla de convalidaciones. Cinco filas que la tabla agrupa en el 7 aparecen en
 el 8 de la malla 2025. La vista 2025 muestra hasta quinto año y omite los
-períodos estivales, las listas de asignaturas de orientación y el cupo
-«Obligatorio 1 de Orientación». Las asignaturas y los períodos omitidos se
-conservan en la fuente de datos, no en la vista pública.
+períodos estivales, las listas de asignaturas de orientación, ambos cupos
+obligatorios de orientación y Proyecto de Memoria de Título. Las asignaturas
+y los períodos omitidos se conservan en la fuente de datos, no en la vista
+pública.
 
 ## Balance
 
@@ -20,7 +21,7 @@ Complementarios y Electivos no se muestran en ninguna de las dos mallas.
 | Alcance | Propio / registrado | Reutilizado | Sin material | Total |
 | --- | ---: | ---: | ---: | ---: |
 | 2021: semestres 1–12 | 46 | 0 | 2 | 48 |
-| 2025: semestres 1–10 | 1 | 32 | 12 | 45 |
+| 2025: semestres 1–10 | 1 | 32 | 10 | 43 |
 
 **Material propio 2025:** Introducción a la Innovación en Ingeniería (500151,
 semestre 2), con la carpeta ya registrada en `docs/a125.md`.
@@ -79,7 +80,6 @@ registrada la URL original. No se publicaron ni copiaron las carpetas.
 | 6 | Inferencia Estadística y Regresión |
 | 7 | Economía |
 | 8 | Introducción a la Mecánica del Medio Continuo; Modelos Lineales |
-| 10 | Proyecto de Memoria de Título; Obligatorio 2 de Orientación |
 
 - Quedaron sin enlace las convalidaciones que requieren dos cursos previos:
   Álgebra III, Análisis Numérico I, Inferencia Estadística y Regresión e
