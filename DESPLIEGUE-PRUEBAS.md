@@ -7,7 +7,7 @@
 | Desarrollo | <http://localhost:8000/> | `mkdocs serve --dev-addr localhost:8000` en el repositorio original. |
 
 El perfil `mkdocs.test.yml` hereda el sitio habitual y configura `site_url`
-para `/test/`. Solo ese perfil muestra el aviso, enlaza a producción y añade
+para `/test/`. Solo ese perfil muestra el aviso informativo y añade
 `noindex` a cada página HTML. `noindex` es una indicación para buscadores,
 no un control de acceso: la versión experimental será pública.
 

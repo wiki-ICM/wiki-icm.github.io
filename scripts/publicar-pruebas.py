@@ -76,8 +76,9 @@ def build_experimental(source, output, cache):
         html = BeautifulSoup(page.read_text(encoding="utf-8"), "html.parser")
         if not html.select_one('meta[name="robots"][content="noindex"]'):
             raise SystemExit(f"Falta noindex: {page.relative_to(output)}")
-        if not html.select_one(".wiki-experimental a[href='https://wiki-icm.github.io/']"):
-            raise SystemExit(f"Falta el enlace a producción en la barra: {page.relative_to(output)}")
+        banner = html.select_one(".wiki-experimental")
+        if not banner or banner.get_text(strip=True) != "Versión experimental de Wiki-ICM" or banner.find("a"):
+            raise SystemExit(f"Barra experimental ausente o incorrecta: {page.relative_to(output)}")
         for canonical in html.select('link[rel="canonical"]'):
             if not canonical["href"].startswith(TEST_URL):
                 raise SystemExit(f"URL canónica fuera de /test/: {canonical['href']}")

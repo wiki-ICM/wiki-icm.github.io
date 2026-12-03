@@ -97,24 +97,6 @@ body[data-md-color-scheme] {
   font-size: 14px;
   text-align: center;
 }
-.wiki-experimental a {
-  color: var(--wiki-accent);
-  text-decoration: underline;
-  text-underline-offset: .18em;
-}
-
-.wiki-skip {
-  position: absolute;
-  z-index: 2;
-  top: 6px;
-  left: 12px;
-  padding: 8px 12px;
-  background: var(--wiki-header);
-  color: var(--wiki-header-text);
-  transform: translateY(-200%);
-}
-.wiki-skip:focus { transform: none; }
-
 .wiki-brand, .wiki-header .wiki-control {
   display: inline-flex;
   align-items: center;
