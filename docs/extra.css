@@ -334,14 +334,7 @@ body[data-md-color-scheme] {
   border-radius: var(--wiki-radius);
   background: var(--wiki-surface);
 }
-.md-typeset .wiki-complementary-area h2 { margin: 0; padding: 14px 16px 0; }
-.md-typeset .wiki-complementary-count {
-  display: block;
-  margin: 4px 0 0;
-  color: var(--wiki-muted);
-  font-size: 14px;
-}
-.wiki-complementary-area > .wiki-complementary-count { padding: 0 16px 11px; }
+.md-typeset .wiki-complementary-area h2 { margin: 0; padding: 14px 16px; }
 .wiki-complementary-area .wiki-directory-list li:last-child { border-bottom: 0; }
 .wiki-complementary-area .wiki-directory-list li:last-child a {
   border-radius: 0 0 var(--wiki-radius) var(--wiki-radius);

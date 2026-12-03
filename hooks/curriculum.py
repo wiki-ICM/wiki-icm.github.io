@@ -93,22 +93,16 @@ def complementary_catalog():
     return catalog
 
 
-def course_count(count):
-    return f"{count} asignatura" if count == 1 else f"{count} asignaturas"
-
-
 def complementary_directory(page, files):
     cards = []
     for path, career in complementary.items():
         href = escape(files.get_file_from_path(path).url_relative_to(page.file))
         slug = Path(path).stem
         aliases = "".join(f'<span id="{escape(anchor)}"></span>' for anchor in career.get("legacy_anchors", []))
-        count = sum(len(courses) for courses in career["areas"].values())
         cards.append(
             f'<a class="wiki-home-card" id="{slug}" href="{href}">'
             f'<span>{aliases}<span class="wiki-card-title">{escape(career["name"])}</span>\n'
-            f'<span class="wiki-card-description">{escape(career["description"])}</span>\n'
-            f'<span class="wiki-complementary-count">{course_count(count)} con material</span></span>\n'
+            f'<span class="wiki-card-description">{escape(career["description"])}</span></span>\n'
             '<span class="wiki-arrow" aria-hidden="true" data-search-exclude>→</span></a>'
         )
     if not cards:
@@ -123,7 +117,6 @@ def complementary_areas(career):
         areas.append(
             f'<section class="wiki-complementary-area" aria-labelledby="{escape(heading)}">\n'
             f'<h2 id="{escape(heading)}">{escape(name)}</h2>\n'
-            f'<p class="wiki-complementary-count">{course_count(len(courses))}</p>\n'
             f'{course_list(courses, directory=True)}</section>'
         )
     return '<div class="wiki-complementary-grid">\n' + "\n".join(areas) + "\n</div>"

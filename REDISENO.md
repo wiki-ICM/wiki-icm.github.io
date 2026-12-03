@@ -44,7 +44,7 @@ No es necesario crear páginas Markdown ni editar estilos o JavaScript.
   ```
 
   Conserva el nombre y la URL verificados del curso que vayas a añadir; no
-  dupliques esta entrada. Los contadores se actualizan en la compilación.
+  dupliques esta entrada.
 - **Área:** añade una clave debajo de `areas` (por ejemplo, `Probabilidad: []`).
   No aparece hasta que tenga una asignatura con enlace.
 - **Carrera:** añade una clave de primer nivel con un identificador nuevo
