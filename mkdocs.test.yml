@@ -1,0 +1,9 @@
+INHERIT: mkdocs.yml
+site_url: https://wiki-icm.github.io/test/
+
+# La verificación de Google pertenece únicamente al dominio de producción.
+exclude_docs: |
+  /googlea36858026dff653f.html
+
+extra:
+  wiki_experimental: true

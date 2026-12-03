@@ -1,0 +1,33 @@
+# Mantenimiento del rediseño
+
+MkDocs Material sigue generando el sitio. Las plantillas de `overrides/` definen
+el encabezado, la ruta de navegación y el pie. `docs/extra.css` define ambos temas
+y los componentes. Inter se sirve localmente desde `docs/assets/fonts/`, junto
+con su licencia OFL; no requiere peticiones a Google Fonts al navegar.
+
+## Cómo actualizar el material curricular
+
+- `hooks/curriculum.yml` registra las asignaturas de cada plan por semestre
+  (`semesters`), con identificadores internos al plan. Las prácticas estivales
+  se agrupan por año en `summer` y las opciones de orientación documentadas
+  se separan en `orientations`. `references` recoge destinos de la tabla de
+  convalidaciones que no tienen casilla propia en el PDF de la malla 2021.
+- Las URL de Drive se mantienen una sola vez en `docs/`. Para vincular material,
+  usa una referencia `archivo.md#Nombre exacto`, p. ej.
+  `a121.md#Cálculo I`. Con `equivalent` se referencia el ID de la asignatura 2021
+  que la tabla vincula directamente. El material propio, si existe, tiene
+  prioridad. Las asignaturas sin recurso siguen apareciendo en su semestre.
+- Las rutas `a2/` a `a6/` conservan el material histórico. La búsqueda indexa
+  las páginas de las mallas en lugar de duplicar esas vistas de archivo.
+- Las rutas de electivos siguen bajo `electivos/`. Las categorías sin registros
+  muestran un aviso. `ot.md` conserva Licenciatura en Matemáticas y sus grupos
+  de Álgebra y Geometría. `aportes.md` se conserva, sin accesos en la interfaz.
+
+Consulta [la revisión curricular](REVISION-CURRICULAR.md) para ver las fuentes,
+los criterios y las equivalencias que reutilizan material.
+
+Para previsualizar, usa `mkdocs serve`. Para compilar localmente sin reemplazar
+el `site/` del repositorio, usa `mkdocs build --strict --site-dir` con una
+ruta temporal. El plugin de tarjetas sociales usa `.cache/plugin/social` por
+defecto; para preservar esa caché también, usa una copia de trabajo temporal o
+configura `cache_dir` en una configuración local.

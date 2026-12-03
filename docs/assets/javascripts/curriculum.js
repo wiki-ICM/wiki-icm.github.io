@@ -1,0 +1,71 @@
+// The URL is the year state, including when navigating Back from Drive.
+const plan = document.querySelector(".wiki-plan");
+if (plan) {
+  const links = [...plan.querySelectorAll("[data-select-year]")];
+  const panels = [...plan.querySelectorAll(".curriculum-grid")];
+  const markYear = () => {
+    const fragment = location.hash.slice(1);
+    const panel = document.getElementById(fragment)?.closest(".curriculum-grid");
+    const year = panel?.dataset.year ?? links[0].dataset.selectYear;
+    for (const candidate of panels) candidate.hidden = candidate.dataset.year !== year;
+    for (const link of links) {
+      if (link.dataset.selectYear === year) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    }
+    plan.dataset.enhanced = "";
+  };
+  for (const link of links) {
+    link.addEventListener("click", (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
+          event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (location.hash !== link.hash) history.pushState(null, "", link.hash);
+      markYear();
+    });
+  }
+  addEventListener("hashchange", markYear);
+  addEventListener("popstate", markYear);
+  addEventListener("pageshow", markYear);
+  markYear();
+}
+
+// Keep Material's search index and palette persistence; use real buttons
+// for the header controls so Enter and Space work without special handlers.
+const searchButton = document.querySelector(".wiki-search-open");
+const searchToggle = document.getElementById("__search");
+if (searchButton && searchToggle) {
+  const searchDialog = document.querySelector(".md-search");
+  const searchInput = searchDialog.querySelector(".md-search__input");
+  searchDialog.setAttribute("aria-label", "Búsqueda del sitio");
+  // Material reads the query on keyup; paste and mobile IMEs may only emit input.
+  searchInput.addEventListener("input", () => searchInput.dispatchEvent(new Event("keyup")));
+  searchButton.addEventListener("click", () => {
+    if (!searchToggle.checked) {
+      searchToggle.click();
+      searchInput.focus();
+    }
+  });
+  searchToggle.addEventListener("change", () => {
+    searchButton.setAttribute("aria-expanded", String(searchToggle.checked));
+    if (!searchToggle.checked && searchButton.offsetWidth && searchDialog.contains(document.activeElement)) {
+      requestAnimationFrame(() => searchButton.focus());
+    }
+  });
+  searchButton.setAttribute("aria-expanded", String(searchToggle.checked));
+}
+
+const themeButton = document.querySelector(".wiki-theme-toggle");
+if (themeButton) {
+  const isDark = () => document.body.dataset.mdColorScheme === "wiki-dark";
+  const syncTheme = () => {
+    themeButton.setAttribute("aria-label", isDark() ? "Activar modo claro" : "Activar modo oscuro");
+  };
+  themeButton.addEventListener("click", () => {
+    document.getElementById(isDark() ? "__palette_0" : "__palette_1").click();
+  });
+  new MutationObserver(syncTheme).observe(document.body, {
+    attributes: true,
+    attributeFilter: ["data-md-color-scheme"]
+  });
+  syncTheme();
+}

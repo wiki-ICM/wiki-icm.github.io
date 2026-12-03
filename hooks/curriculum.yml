@@ -1,0 +1,188 @@
+# El plan y el semestre vienen de malla2021.pdf y malla2025.pdf.
+# Los id son internos a cada plan. «material» referencia el nombre exacto de
+# una entrada de docs/, única fuente de la URL. «equivalent» referencia un id
+# de 2021 que la tabla de convalidaciones vincula directamente con el curso.
+# Las casillas genéricas marcadas como «slot» se conservan por trazabilidad,
+# pero no se muestran en las mallas de la wiki.
+plans:
+  a121.md:
+    title: Malla 2021
+    semesters:
+      1:
+        - {id: fisica-i, name: Física I, material: 'a121.md#Física I'}
+        - {id: trm-i, name: Taller I de Razonamiento Matemático, material: 'a121.md#TRM I'}
+        - {id: algebra-i, name: Álgebra I, material: 'a121.md#Álgebra I'}
+        - {id: calculo-i, name: Cálculo I, material: 'a121.md#Cálculo I'}
+        - {id: quimica-i, name: Química General I, material: 'a121.md#Química I'}
+      2:
+        - {id: fisica-ii, name: Física II, material: 'a121.md#Física II'}
+        - {id: trm-ii, name: Taller II de Razonamiento Matemático, material: 'a121.md#TRM II'}
+        - {id: algebra-ii, name: Álgebra II, material: 'a121.md#Álgebra II'}
+        - {id: calculo-ii, name: Cálculo II, material: 'a121.md#Cálculo II'}
+        - {id: quimica-ii, name: Química General II, material: 'a121.md#Química II'}
+      3:
+        - {id: complementaria-1, name: Complementaria 1, slot: complementary}
+        - {id: programacion, name: Lenguaje de Programación, material: 'a2.md#Lenguajes de Programación'}
+        - {id: algebra-iii, name: 'Álgebra III: Fundamentos y Álgebra Lineal II', material: 'a2.md#Álgebra III'}
+        - {id: calculo-iii, name: Cálculo III, material: 'a2.md#Cálculo III'}
+        - {id: ed-i, name: 'Ecuaciones Diferenciales I: Ecuaciones Diferenciales Ordinarias I', material: 'a2.md#Ecuaciones Diferenciales I'}
+        - {id: taller-i, name: 'Taller I: Introducción a la Ingeniería Matemática', material: 'a2.md#Taller I'}
+      4:
+        - {id: termodinamica, name: Termodinámica Ingeniería, material: 'a2.md#Termodinámica'}
+        - {id: calculo-iv, name: Cálculo IV, material: 'a2.md#Cálculo IV'}
+        - {id: ed-ii, name: Ecuaciones Diferenciales II, material: 'a2.md#Ecuaciones Diferenciales II'}
+        - {id: numerico-i, name: 'Análisis Numérico I: Cálculo Numérico', material: 'a2.md#Análisis Numérico I'}
+        - {id: transporte, name: Fenómenos de Transporte, material: 'a2.md#Fenómenos de Transporte'}
+      5:
+        - {id: probabilidades, name: Probabilidades, material: 'a3.md#Probabilidades'}
+        - {id: real-i, name: 'Análisis Real I: Topología Elemental y Espacios Métricos', material: 'a3.md#Análisis Real I'}
+        - {id: optimizacion-i, name: 'Optimización I: Optimización Lineal', material: 'a3.md#Optimización I'}
+        - {id: numerico-ii, name: 'Análisis Numérico II: Álgebra Lineal Numérica', material: 'a3.md#Análisis Numérico II'}
+        - {id: fluidos, name: Mecánica de Fluidos, material: 'a3.md#Mecánica de Fluidos'}
+      6:
+        - {id: complementaria-2, name: Complementaria 2, slot: complementary}
+        - {id: electromagnetismo, name: Electromagnetismo Ingeniería, material: 'a3.md#Electromagnetismo'}
+        - {id: inferencia, name: Inferencia Estadística, material: 'a3.md#Inferencia Estadistica'}
+        - {id: real-ii, name: 'Análisis Real II: Medida e Integración', material: 'a3.md#Análisis Real II'}
+        - {id: optimizacion-ii, name: 'Optimización II: Optimización No Lineal', material: 'a3.md#Optimización II'}
+        - {id: materiales, name: Mecánica de Materiales, material: 'a3.md#Mecánica de Materiales'}
+      7:
+        - {id: electiva-1, name: Electiva 1, slot: elective}
+        - {id: regresion, name: Regresión, material: 'a4.md#Regresion'}
+        - {id: funcional-i, name: 'Análisis Funcional y Aplicaciones I: Funciones y Operaciones Lineales', material: 'a4.md#Análisis Funcional I'}
+        - {id: numerico-iii, name: 'Análisis Numérico III: Análisis Numérico de Ecuaciones Diferenciales', material: 'a4.md#Análisis Numérico III'}
+        - {id: economia, name: Economía}
+      8:
+        - {id: electiva-2, name: Electiva 2, slot: elective}
+        - {id: complementaria-3, name: Complementaria 3, slot: complementary}
+        - {id: algebra-iv, name: 'Álgebra IV: Introducción a la Matemática Discreta', material: 'a4.md#Álgebra IV'}
+        - {id: taller-ii, name: 'Taller II: Modelación y Aplicaciones Matemáticas', material: 'a4.md#Taller II'}
+        - {id: proyectos, name: Formulación y Evaluación de Proyectos, material: 'a4.md#Formulación y Evaluación de Proyectos'}
+        - {id: calor, name: Transferencia de Calor, material: 'a4.md#Transferencia de Calor'}
+      9:
+        - {id: sistemas-computacion, name: Sistemas de Computación, material: 'a5.md#Sistemas de Computación'}
+        - {id: elementos-finitos, name: Elementos Finitos, material: 'a5.md#Elementos Finitos'}
+        - {id: estocasticos, name: Procesos Estocásticos, material: 'a5.md#Procesos Estocásticos'}
+        - {id: optimizacion-iii, name: 'Optimización III: Optimización en Redes y Programación Lineal Entera', material: 'a5.md#Optimización III'}
+      10:
+        - {id: electiva-3, name: Electiva 3, slot: elective}
+        - {id: electiva-4, name: Electiva 4, slot: elective}
+        - {id: software, name: Principios de Ingeniería de Software, material: 'a5.md#Principios de Ingeneria del Softare'}
+        - {id: taller-iii, name: 'Taller III: Procesos Industriales', material: 'a5.md#Taller III'}
+      11:
+        - {id: electiva-5, name: Electiva 5, slot: elective}
+        - {id: electiva-6, name: Electiva 6, slot: elective}
+        - {id: sistemas-lineales, name: Sistemas Lineales Dinámicos, material: 'a6.md#Sistemas Lineales Dinámicos'}
+        - {id: ambientales, name: Introducción a Ciencias Ambientales, material: 'a6.md#Introducción a Ciencias Ambientales'}
+        - {id: empresas, name: Gestión de Empresas, material: 'a6.md#Gestion de Empresas'}
+      12:
+        - {id: habilitacion, name: Habilitación Profesional}
+    # Destinos de la tabla de convalidaciones que no tienen casilla propia en malla2021.pdf.
+    references:
+      - {id: ingles-i, name: Inglés Comunicativo I Nivel Básico}
+      - {id: ingles-ii, name: Inglés Comunicativo II Nivel Básico Alto}
+      - {id: ingles-iii, name: Inglés Comunicativo III Nivel Preintermedio}
+      - {id: practica-1, name: Práctica Profesional 1}
+      - {id: practica-2, name: Práctica Profesional 2}
+      - {id: funcional-ii, name: 'Análisis Funcional II: Distribuciones y Aplicaciones II', material: 'electivos/obligatorios/num.md#Análisis Funcional II'}
+      - {id: convexo, name: Análisis Convexo, material: 'electivos/obligatorios/opti.md#Analisis Convexo'}
+      - {id: grafos, name: Teoría de Grafos, material: 'electivos/obligatorios/discreta.md#Teoria de Grafos'}
+      - {id: edp-i, name: Ecuaciones Diferenciales Parciales y Aplicaciones I, material: 'electivos/obligatorios/num.md#Ecuaciones Diferenciales Parciales y Aplicaciones I'}
+      - {id: muestreo, name: Muestreo y Encuestas}
+      - {id: variaciones, name: Cálculo de Variaciones y Control Óptimo, material: 'electivos/obligatorios/opti.md#Calculo Variacional y Control Optimo'}
+      - {id: algoritmos-aproximacion, name: 'Algoritmos de aproximación, heurísticas y aplicaciones'}
+
+  a125.md:
+    title: Malla 2025
+    semesters:
+      1:
+        - {id: calculo-i, name: Cálculo I}
+        - {id: algebra-i, name: Álgebra I}
+        - {id: fisica-i, name: Física I}
+        - {id: quimica-i, name: Química General I}
+        - {id: trm-i, name: Taller I de Razonamiento Matemático}
+      2:
+        - {id: calculo-ii, name: Cálculo II}
+        - {id: algebra-ii, name: Álgebra II}
+        - {id: fisica-ii, name: Física II}
+        - {id: quimica-ii, name: Química General II}
+        - {id: innovacion, name: Introducción a la Innovación en Ingeniería, material: 'a125.md#Introduccion a la Innovacion'}
+      3:
+        - {id: calculo-iii, name: Cálculo III, equivalent: calculo-iii}
+        - {id: algebra-iii, name: Álgebra III}
+        - {id: ed-i, name: 'Ecuaciones Diferenciales I: Ecuaciones Diferenciales Ordinarias', equivalent: ed-i}
+        - {id: programacion, name: Programación, equivalent: programacion}
+        - {id: ingles-i, name: Inglés Comunicativo I Nivel Básico, equivalent: ingles-i}
+        - {id: formacion-integral-3, name: Complementario Formación Integral (2 créditos), slot: complementary}
+      4:
+        - {id: calculo-iv, name: Cálculo IV, equivalent: calculo-iv}
+        - {id: numerico-i, name: Análisis Numérico I}
+        - {id: ed-ii, name: Ecuaciones Diferenciales II, equivalent: ed-ii}
+        - {id: trm-ii, name: Taller II de Razonamiento Matemático, equivalent: trm-ii}
+        - {id: ingles-ii, name: Inglés Comunicativo II Nivel Básico Alto, equivalent: ingles-ii}
+      5:
+        - {id: real-i, name: 'Análisis Real I: Espacios Métricos', equivalent: real-i}
+        - {id: optimizacion-i, name: 'Optimización I: Optimización Lineal', equivalent: optimizacion-i}
+        - {id: termodinamica, name: Termodinámica}
+        - {id: probabilidades, name: Probabilidades}
+        - {id: ingles-iii, name: Inglés Comunicativo III Nivel Preintermedio, equivalent: ingles-iii}
+        - {id: formacion-integral-5, name: Complementario Formación Integral (2 créditos), slot: complementary}
+      6:
+        - {id: real-ii, name: 'Análisis Real II: Medida e Integración', equivalent: real-ii}
+        - {id: estructuras-discretas, name: Estructuras Discretas, equivalent: algebra-iv}
+        - {id: electromagnetismo, name: Electromagnetismo Ingeniería}
+        - {id: inferencia-regresion, name: Inferencia Estadística y Regresión}
+        - {id: numerico-ii, name: Análisis Numérico II, equivalent: numerico-iii}
+      7:
+        - {id: funcional, name: Análisis Funcional, equivalent: funcional-i}
+        - {id: algoritmos-discretos, name: Algoritmos Discretos, equivalent: optimizacion-iii}
+        - {id: estocasticos, name: Procesos Estocásticos, equivalent: estocasticos}
+        - {id: electivo-7, name: Electivo (opción libre), slot: elective}
+        - {id: economia, name: Economía, equivalent: economia}
+      8:
+        - {id: numerico-iii, name: Análisis Numérico III}
+        - {id: optimizacion-ii, name: 'Optimización II: Optimización No Lineal', equivalent: optimizacion-ii}
+        - {id: medio-continuo, name: Introducción a la Mecánica del Medio Continuo}
+        - {id: modelos-lineales, name: Modelos Lineales}
+        - {id: fluidos, name: Mecánica de Fluidos, equivalent: fluidos}
+      9:
+        - {id: taller-innovacion, name: Taller Innovación en Ingeniería Matemática, equivalent: taller-ii}
+        - {id: electivo-9a, name: Electivo (opción libre), slot: elective}
+        - {id: orientacion-1, name: Obligatorio 1 de Orientación}
+        - {id: electivo-9b, name: Electivo (opción libre), slot: elective}
+        - {id: proyectos, name: Formulación y Evaluación de Proyectos, equivalent: proyectos}
+        - {id: sustentabilidad, name: Introducción a la Sustentabilidad en Ingeniería, equivalent: ambientales}
+      10:
+        - {id: taller-modelacion, name: Taller Modelación de Procesos Industriales, equivalent: taller-iii}
+        - {id: proyecto-titulo, name: Proyecto de Memoria de Título}
+        - {id: orientacion-2, name: Obligatorio 2 de Orientación}
+        - {id: electivo-10a, name: Electivo (opción libre), slot: elective}
+        - {id: electivo-10b, name: Electivo (opción libre), slot: elective}
+      11:
+        - {id: memoria, name: Memoria de Título, equivalent: habilitacion}
+    # La tabla los nombra, pero la malla solo muestra el cupo de orientación.
+    orientations:
+      9:
+        - {id: funcional-ii, name: 'Análisis Funcional II: Distribuciones y Espacios de Sobolev', equivalent: funcional-ii}
+        - {id: series, name: Series Cronológicas}
+        - {id: convexo, name: Análisis Convexo, equivalent: convexo}
+        - {id: grafos, name: Teoría de Grafos, equivalent: grafos}
+      10:
+        - {id: edp-i, name: Ecuaciones Diferenciales Parciales y Aplicaciones I, equivalent: edp-i}
+        - {id: muestreo, name: Muestreo y Encuestas, equivalent: muestreo}
+        - {id: variaciones, name: Cálculo de Variaciones y Control Óptimo, equivalent: variaciones}
+        - {id: algoritmos-aproximacion, name: 'Algoritmos de aproximación, heurísticas y aplicaciones', equivalent: algoritmos-aproximacion}
+    summer:
+      5:
+        - {id: practica-1, name: Práctica Profesional 1, equivalent: practica-1}
+      6:
+        - {id: practica-2, name: Práctica Profesional 2, equivalent: practica-2}
+
+# Se mantienen las URLs previas como vistas históricas. Sus enlaces son los
+# mismos que la malla 2021 referencia arriba.
+archive:
+  2: a2.md
+  3: a3.md
+  4: a4.md
+  5: a5.md
+  6: a6.md

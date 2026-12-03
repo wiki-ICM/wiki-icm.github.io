@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block extrahead %}
+  {{ super() }}
+  {% if config.extra.wiki_experimental %}
+    <meta name="robots" content="noindex">
+  {% endif %}
+{% endblock %}
+
+{% block announce %}
+  {%- if config.extra.wiki_experimental %}
+    <span class="wiki-experimental">
+      Versión experimental de Wiki-ICM · <a href="https://wiki-icm.github.io/">Versión estable</a>
+    </span>
+  {%- endif -%}
+{% endblock %}
+
+{% block site_nav %}{% endblock %}
+
+{% block container %}
+  <div class="md-content" data-md-component="content">
+    <article id="wiki-main" class="md-content__inner md-typeset" tabindex="-1">
+      {{ self.content() }}
+    </article>
+  </div>
+{% endblock %}
+
+{% block content %}
+  {% if page and not page.is_homepage %}
+    <nav class="wiki-crumbs" aria-label="Ruta de navegación">
+      <a href="{{ nav.homepage.url | url }}">Inicio</a>
+      <span aria-hidden="true">/</span>
+      {% if page.meta and page.meta.wiki_parent %}
+        <a href="{{ page.meta.wiki_parent.path | url }}">{{ page.meta.wiki_parent.title }}</a>
+        <span aria-hidden="true">/</span>
+      {% endif %}
+      <span aria-current="page">{{ page.meta.title or page.title }}</span>
+    </nav>
+  {% endif %}
+  {{ super() }}
+{% endblock %}
+
+{% block footer %}
+  <footer class="wiki-footer">Proyecto colaborativo de estudiantes de Ingeniería Civil Matemática.</footer>
+{% endblock %}

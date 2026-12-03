@@ -1,0 +1,26 @@
+<header class="md-header wiki-header" data-md-component="header">
+  <a class="wiki-skip" href="#wiki-main">Saltar al contenido</a>
+  <nav class="md-header__inner md-grid" aria-label="Encabezado">
+    <a class="wiki-brand" href="{{ nav.homepage.url | url }}" aria-label="wiki-icm: inicio">
+      <img class="wiki-logo--on-graphite" src="{{ 'assets/wiki-w-graphite.svg' | url }}" alt="" width="34" height="21">
+      <img class="wiki-logo--on-light" src="{{ config.theme.logo | url }}" alt="" width="34" height="21">
+      <span>wiki-icm</span>
+    </a>
+    {% if "material/search" in config.plugins and config.plugins["material/search"].config.enabled %}
+      <button type="button" class="md-header__button md-icon wiki-control wiki-search-open" aria-label="Buscar" aria-controls="wiki-search">
+        {% include ".icons/material/magnify.svg" %}
+      </button>
+      <div id="wiki-search">
+        {% include "partials/search.html" %}
+      </div>
+    {% endif %}
+    <button type="button" class="md-header__button md-icon wiki-control wiki-theme-toggle" aria-label="Activar modo oscuro">
+      <span class="wiki-moon" aria-hidden="true">{% include ".icons/material/weather-night.svg" %}</span>
+      <span class="wiki-sun" aria-hidden="true">{% include ".icons/material/weather-sunny.svg" %}</span>
+    </button>
+    <div hidden>
+      {% include "partials/palette.html" %}
+    </div>
+    {% include "partials/javascripts/palette.html" %}
+  </nav>
+</header>
