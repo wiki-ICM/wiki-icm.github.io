@@ -39,5 +39,13 @@
 {% endblock %}
 
 {% block footer %}
-  <footer class="wiki-footer">Proyecto colaborativo de estudiantes de Ingeniería Civil Matemática.</footer>
+  <footer class="wiki-footer">
+    Proyecto colaborativo de estudiantes de Ingeniería Civil Matemática.
+    {% if config.extra.wiki_version %}
+      <span>Versión {{ config.extra.wiki_version }}.</span>
+    {% endif %}
+    {% if config.extra.consent %}
+      <a href="#__consent">Preferencias de cookies</a>
+    {% endif %}
+  </footer>
 {% endblock %}

@@ -8,6 +8,7 @@
 plans:
   a121.md:
     title: Malla 2021
+    year: 2021
     view:
       hide_semesters: [12]
     semesters:
@@ -97,6 +98,7 @@ plans:
 
   a125.md:
     title: Malla 2025
+    year: 2025
     view:
       hide_years: [6]
       show_orientations: false

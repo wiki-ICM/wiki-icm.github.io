@@ -37,6 +37,11 @@ def course_from(line, location):
     return match[1].strip(), match[2]
 
 
+def identified_course(name, url, path):
+    course_id = material_course_ids.get(f"{path}#{name}") or slugify(name, "-")
+    return name, url, course_id
+
+
 def semesters_from(source):
     semesters = {}
     number = None
@@ -49,7 +54,8 @@ def semesters_from(source):
         if ".course-link" in line:
             if number is None:
                 raise PluginError(f"Asignatura sin semestre en {source.src_uri}: {line}")
-            semesters[number].append(course_from(line, source.src_uri))
+            name, url = course_from(line, source.src_uri)
+            semesters[number].append(identified_course(name, url, source.src_uri))
     return semesters
 
 
@@ -57,11 +63,14 @@ def course_list(courses, directory=False):
     list_class = "wiki-directory-list" if directory else "wiki-course-list"
     link_class = "wiki-directory-link" if directory else "course-link"
     items = []
-    for name, url in courses:
+    for name, url, course_id in courses:
         status = "" if url else '<span class="wiki-no-material" data-search-exclude>Sin material disponible</span>'
         title = f'<span class="wiki-course-name">{escape(name)}{status}</span>'
         if url:
-            card = f'<a class="{link_class} wiki-course-row" href="{escape(url)}">{title}{ARROW}</a>'
+            card = (
+                f'<a class="{link_class} wiki-course-row" data-course-id="{escape(course_id)}" '
+                f'href="{escape(url)}">{title}{ARROW}</a>'
+            )
         else:
             card = f'<div class="wiki-course-row wiki-course-unavailable">{title}</div>'
         items.append(f"<li>{card}</li>")
@@ -85,7 +94,7 @@ def complementary_catalog():
                     continue
                 if not re.fullmatch(r"https://drive\.google\.com/drive/folders/[^)\s]+", url):
                     raise PluginError(f"Enlace a Drive no válido en {name}: {course['name']}")
-                available.append((course["name"], url))
+                available.append((course["name"], url, slugify(course["name"], "-")))
             if available:
                 areas[name] = available
         if areas:
@@ -152,13 +161,14 @@ def semester_grid(year, semesters, *, legacy=False, orientations=None, summer=No
 def year_link(year, href, current=False, local=False):
     label = f"{year}° año"
     attrs = (' aria-current="true"' if local else ' aria-current="page"') if current else ""
-    if local:
-        attrs += f' data-select-year="{year}"'
-    return f'<a href="{escape(href)}"{attrs}>{label}</a>'
+    return f'<a href="{escape(href)}" data-select-year="{year}"{attrs}>{label}</a>'
 
 
-def year_selector(links):
-    return f'<nav class="wiki-year-selector" aria-label="Años académicos">{"".join(links)}</nav>'
+def year_selector(links, plan_year):
+    return (
+        f'<nav class="wiki-year-selector" data-curriculum-plan="{plan_year}" '
+        f'aria-label="Años académicos">{"".join(links)}</nav>'
+    )
 
 
 def plan_content(plan, resource_from):
@@ -179,7 +189,7 @@ def plan_content(plan, resource_from):
             elif not course.get("link_equivalent", True):
                 target = None
             reference = course.get("material") or (target and target.get("material"))
-            resolved.append((course["name"], resource_from(reference) if reference else None))
+            resolved.append((course["name"], resource_from(reference) if reference else None, course["id"]))
         return resolved
 
     view = plan.get("view", {})
@@ -198,7 +208,10 @@ def plan_content(plan, resource_from):
         )
         for year in years
     ]
-    selector = year_selector(year_link(year, f"#ano-{year}", year == years[0], local=True) for year in years)
+    selector = year_selector(
+        (year_link(year, f"#ano-{year}", year == years[0], local=True) for year in years),
+        plan["year"],
+    )
     return (
         "# " + plan["title"] + "\n\n"
         "Consulta el plan por año y abre el material disponible.\n\n" + DRIVE_NOTE + "\n\n"
@@ -211,7 +224,8 @@ def replace_course_runs(markdown, path, directory=False):
     output, courses = [], []
     for line in markdown.splitlines():
         if ".course-link" in line:
-            courses.append(course_from(line, path))
+            name, url = course_from(line, path)
+            courses.append(identified_course(name, url, path))
         else:
             if courses:
                 output.extend(("", course_list(courses, directory), ""))
@@ -223,9 +237,10 @@ def replace_course_runs(markdown, path, directory=False):
 
 
 def on_config(config, **kwargs):
-    global curriculum, plan_2021, complementary
+    global curriculum, plan_2021, complementary, material_course_ids
     complementary = complementary_catalog()
     curriculum = yaml.safe_load(Path(__file__).with_suffix(".yml").read_text(encoding="utf-8"))
+    material_course_ids = {}
     for path, plan in curriculum["plans"].items():
         groups = [
             *plan["semesters"].values(),
@@ -238,6 +253,8 @@ def on_config(config, **kwargs):
             if course["id"] in by_id:
                 raise PluginError(f"Asignatura repetida en {path}: {course['id']}")
             by_id[course["id"]] = course
+            if course.get("material"):
+                material_course_ids.setdefault(course["material"], course["id"])
         if path == "a121.md":
             plan_2021 = by_id
 
@@ -289,8 +306,9 @@ def on_page_markdown(markdown, *, page, files, **kwargs):
         page.meta["title"] = LEVELS[year]
         page.meta["search"] = {"exclude": True}
         links = year_selector(
-            year_link(other, files.get_file_from_path(source).url_relative_to(page.file), year == other)
-            for other, source in sorted(archive.items())
+            (year_link(other, files.get_file_from_path(source).url_relative_to(page.file), year == other)
+             for other, source in sorted(archive.items())),
+            plans["a121.md"]["year"],
         )
         semesters = {2 * year - 2 + local: courses for local, courses in semesters_from(page.file).items()}
         return (
