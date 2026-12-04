@@ -1,33 +1,35 @@
 // The URL is the year state, including when navigating Back from Drive.
-const plan = document.querySelector(".wiki-plan");
-if (plan) {
+const markYear = () => {
+  const plan = document.querySelector(".wiki-plan");
+  if (!plan) return;
   const links = [...plan.querySelectorAll("[data-select-year]")];
   const panels = [...plan.querySelectorAll(".curriculum-grid")];
-  const markYear = () => {
-    const fragment = location.hash.slice(1);
-    const panel = document.getElementById(fragment)?.closest(".curriculum-grid");
-    const year = panel?.dataset.year ?? links[0].dataset.selectYear;
-    for (const candidate of panels) candidate.hidden = candidate.dataset.year !== year;
-    for (const link of links) {
-      if (link.dataset.selectYear === year) link.setAttribute("aria-current", "true");
-      else link.removeAttribute("aria-current");
-    }
-    plan.dataset.enhanced = "";
-  };
+  const fragment = location.hash.slice(1);
+  const panel = document.getElementById(fragment)?.closest(".curriculum-grid");
+  const year = panel?.dataset.year ?? links[0].dataset.selectYear;
+  for (const candidate of panels) candidate.hidden = candidate.dataset.year !== year;
   for (const link of links) {
-    link.addEventListener("click", (event) => {
-      if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
-          event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      if (location.hash !== link.hash) history.pushState(null, "", link.hash);
-      markYear();
-    });
+    if (link.dataset.selectYear === year) link.setAttribute("aria-current", "true");
+    else link.removeAttribute("aria-current");
+    if (!plan.hasAttribute("data-enhanced")) {
+      link.addEventListener("click", (event) => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
+            event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        // Material's instant router also handles anchors; this selector owns its history.
+        event.stopPropagation();
+        const hash = new URL(link.href).hash;
+        if (location.hash !== hash) history.pushState(null, "", hash);
+        markYear();
+      });
+    }
   }
-  addEventListener("hashchange", markYear);
-  addEventListener("popstate", markYear);
-  addEventListener("pageshow", markYear);
-  markYear();
-}
+  plan.dataset.enhanced = "";
+};
+document$.subscribe(markYear);
+addEventListener("hashchange", markYear);
+addEventListener("popstate", markYear);
+addEventListener("pageshow", markYear);
 
 // Keep Material's search index and palette persistence; use real buttons
 // for the header controls so Enter and Space work without special handlers.
