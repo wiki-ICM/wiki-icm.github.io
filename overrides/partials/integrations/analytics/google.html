@@ -36,11 +36,18 @@ function __md_analytics() {
 
       if (!started) {
         window.dataLayer = window.dataLayer || [];
-        gtag("js", new Date());
+        gtag("consent", "default", {
+          analytics_storage: "granted",
+          ad_storage: "denied",
+          ad_user_data: "denied",
+          ad_personalization: "denied"
+        });
       }
-      gtag("set", { page_location: page, page_referrer: referrer });
+      // Set these before Google tag initialization as well as on later routes.
+      gtag("set", { send_page_view: false, page_location: page, page_referrer: referrer });
       if (!started) {
         started = true;
+        gtag("js", new Date());
         gtag("config", property, {
           send_page_view: false,
           allow_google_signals: false,

@@ -33,7 +33,9 @@ nombre. Los IDs de las mallas son internos a cada plan: usa también
    **Medición mejorada**. Así GA4 no duplica las vistas mediante el historial ni
    recopila automáticamente búsquedas, URLs de salida u otros detalles. No
    habilites Google Signals ni la recopilación de datos proporcionados por los
-   usuarios.
+   usuarios. Revisa también **Etiqueta de Google → Configurar ajustes de la
+   etiqueta → Mostrar todo → Permitir funciones de datos proporcionados por
+   los usuarios**: es un ajuste distinto al de la propiedad.
 2. En **Administrar → Definiciones personalizadas** crea tres dimensiones
    de alcance **Evento**, con los parámetros exactos `course_id`,
    `curriculum_plan` y `curriculum_year`. No son retroactivas.
