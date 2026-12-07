@@ -69,3 +69,27 @@ if (themeButton) {
   });
   syncTheme();
 }
+
+const menuButton = document.querySelector(".wiki-menu-toggle");
+const quickNav = document.getElementById("wiki-quick-nav");
+if (menuButton && quickNav) {
+  const isOpen = () => menuButton.getAttribute("aria-expanded") === "true";
+  const setOpen = (open) => menuButton.setAttribute("aria-expanded", String(open));
+  menuButton.addEventListener("click", () => setOpen(!isOpen()));
+  quickNav.addEventListener("click", (event) => {
+    if (isOpen() && event.target.closest("a")) setOpen(false);
+  });
+  const closeOutside = (event) => {
+    if (isOpen() && !menuButton.contains(event.target) && !quickNav.contains(event.target)) setOpen(false);
+  };
+  document.addEventListener("click", closeOutside);
+  document.addEventListener("focusin", closeOutside);
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && isOpen()) {
+      setOpen(false);
+      menuButton.focus();
+    }
+  });
+  matchMedia("(min-width: 60em)").addEventListener("change", () => setOpen(false));
+  menuButton.dataset.ready = "";
+}

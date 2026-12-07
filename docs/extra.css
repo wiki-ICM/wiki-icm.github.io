@@ -80,6 +80,7 @@ body[data-md-color-scheme] {
 }
 
 .wiki-header .md-header__inner {
+  position: relative;
   width: min(100% - 40px, 1040px);
   min-height: 62px;
   padding: 0;
@@ -126,8 +127,34 @@ body[data-md-color-scheme] {
 .wiki-header .wiki-control { min-width: 44px; margin: 0; padding: 0; opacity: 1; }
 .wiki-header .wiki-control svg { width: 21px; height: 21px; }
 .wiki-header .wiki-control:hover { background: var(--wiki-header-hover); }
-.wiki-header .wiki-search-open { display: none; }
+.wiki-header :is(.wiki-search-open, .wiki-menu-toggle) { display: none; }
 .wiki-header [hidden] { display: none; }
+
+.wiki-quick-nav {
+  display: flex;
+  align-self: stretch;
+  gap: clamp(14px, 2vw, 26px);
+  margin-inline: auto;
+}
+.wiki-quick-nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.wiki-quick-nav a:is(:hover, [aria-current]) { color: var(--wiki-header-focus); }
+.wiki-quick-nav a[aria-current]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 8px;
+  height: 2px;
+  background: currentColor;
+}
 
 .wiki-header .md-search__overlay {
   background: color-mix(in srgb, var(--wiki-graphite) 48%, transparent);
@@ -384,8 +411,36 @@ body[data-md-color-scheme] {
 .wiki-elective-free { margin-top: 4px; }
 .md-typeset .wiki-elective-free a { padding-inline: 16px; font-weight: 500; }
 
+@media (min-width: 60em) {
+  .wiki-brand { margin-right: 0; }
+  /* Reserve the collapsed search slot; Material can expand over the bar. */
+  .wiki-header #wiki-search { flex: 0 0 11.7rem; }
+  .wiki-header .md-search { min-height: 2.4rem; }
+  .wiki-header .md-search__inner {
+    position: absolute;
+    inset-block-start: .2rem;
+    inset-inline-end: 0;
+  }
+}
+
 @media (max-width: 59.984375em) {
   .wiki-header .wiki-search-open { display: inline-flex; }
+  .wiki-header .wiki-menu-toggle[data-ready] { display: inline-flex; }
+  .wiki-quick-nav {
+    display: none;
+    position: absolute;
+    z-index: 1;
+    inset-block-start: 100%;
+    inset-inline-end: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 4px 14px;
+    border: 1px solid var(--wiki-header-hover);
+    border-radius: 0 0 var(--wiki-radius) var(--wiki-radius);
+    background: var(--wiki-header);
+  }
+  .wiki-menu-toggle[aria-expanded="true"] + .wiki-quick-nav { display: flex; }
+  .wiki-quick-nav a[aria-current]::after { width: 1.5em; }
   .wiki-header .md-search__form,
   .wiki-header .md-search__form:focus-within {
     border: 0;

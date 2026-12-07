@@ -286,6 +286,7 @@ def on_page_markdown(markdown, *, page, files, **kwargs):
         year = next(year for year, source in archive.items() if path == source)
         page.meta["title"] = LEVELS[year]
         page.meta["search"] = {"exclude": True}
+        page.meta["wiki_section"] = "a121/"
         links = year_selector(
             year_link(other, files.get_file_from_path(source).url_relative_to(page.file), year == other)
             for other, source in sorted(archive.items())
