@@ -27,7 +27,6 @@ AREAS = {
     "opti": "Optimización y Control",
 }
 DRIVE_NOTE = '<p class="wiki-note">Los enlaces de asignaturas abren Google Drive.</p>'
-ARROW = '<span class="wiki-arrow" aria-hidden="true" data-search-exclude>↗</span>'
 
 
 def course_from(line, location):
@@ -61,7 +60,7 @@ def course_list(courses, directory=False):
         status = "" if url else '<span class="wiki-no-material" data-search-exclude>Sin material disponible</span>'
         title = f'<span class="wiki-course-name">{escape(name)}{status}</span>'
         if url:
-            card = f'<a class="{link_class} wiki-course-row" href="{escape(url)}">{title}{ARROW}</a>'
+            card = f'<a class="{link_class} wiki-course-row" href="{escape(url)}">{title}</a>'
         else:
             card = f'<div class="wiki-course-row wiki-course-unavailable">{title}</div>'
         items.append(f"<li>{card}</li>")
@@ -102,8 +101,7 @@ def complementary_directory(page, files):
         cards.append(
             f'<a class="wiki-home-card" id="{slug}" href="{href}">'
             f'<span>{aliases}<span class="wiki-card-title">{escape(career["name"])}</span>\n'
-            f'<span class="wiki-card-description">{escape(career["description"])}</span></span>\n'
-            '<span class="wiki-arrow" aria-hidden="true" data-search-exclude>→</span></a>'
+            f'<span class="wiki-card-description">{escape(career["description"])}</span></span>\n</a>'
         )
     if not cards:
         return '<p class="wiki-note">No hay carreras con material disponible.</p>'
