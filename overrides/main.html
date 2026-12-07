@@ -1,5 +1,10 @@
 {% extends "base.html" %}
 
+{% block fonts %}
+  {{ super() }}
+  <link rel="preload" href="{{ 'assets/fonts/inter-latin.woff2' | url }}" as="font" type="font/woff2" crossorigin>
+{% endblock %}
+
 {% block extrahead %}
   {{ super() }}
   {% if config.extra.wiki_experimental %}
@@ -48,4 +53,12 @@
       <a href="#__consent">Preferencias de cookies</a>
     {% endif %}
   </footer>
+{% endblock %}
+
+{% block scripts %}
+  {{ super() }}
+  <script src="{{ 'assets/javascripts/curriculum.js' | url }}"></script>
+  {% if page and page.meta.wiki_year_selector %}
+    <script src="{{ 'assets/javascripts/year-selector.js' | url }}"></script>
+  {% endif %}
 {% endblock %}

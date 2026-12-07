@@ -1,0 +1,10 @@
+{% import "partials/languages/" ~ config.theme.language ~ ".html" as lang %}
+{% import "partials/languages/en.html" as fallback %}
+{% set wiki = {
+  "search.result.none": "No se encontraron resultados",
+  "search.result.one": "1 resultado encontrado",
+  "search.result.other": "# resultados encontrados"
+} %}
+{% macro t(key) -%}
+  {{ (wiki.get(key) if config.theme.language == "es" else none) or lang.t(key) or fallback.t(key) or key }}
+{%- endmacro %}

@@ -26,8 +26,8 @@ AREAS = {
     "estadistica": "Estadística y Procesos Estocásticos",
     "opti": "Optimización y Control",
 }
+COMPLEMENTARY_TITLE = "Recursos complementarios"
 DRIVE_NOTE = '<p class="wiki-note">Los enlaces de asignaturas abren Google Drive.</p>'
-ARROW = '<span class="wiki-arrow" aria-hidden="true" data-search-exclude>↗</span>'
 
 
 def course_from(line, location):
@@ -69,7 +69,7 @@ def course_list(courses, directory=False):
         if url:
             card = (
                 f'<a class="{link_class} wiki-course-row" data-course-id="{escape(course_id)}" '
-                f'href="{escape(url)}">{title}{ARROW}</a>'
+                f'href="{escape(url)}">{title}</a>'
             )
         else:
             card = f'<div class="wiki-course-row wiki-course-unavailable">{title}</div>'
@@ -111,8 +111,7 @@ def complementary_directory(page, files):
         cards.append(
             f'<a class="wiki-home-card" id="{slug}" href="{href}">'
             f'<span>{aliases}<span class="wiki-card-title">{escape(career["name"])}</span>\n'
-            f'<span class="wiki-card-description">{escape(career["description"])}</span></span>\n'
-            '<span class="wiki-arrow" aria-hidden="true" data-search-exclude>→</span></a>'
+            f'<span class="wiki-card-description">{escape(career["description"])}</span></span>\n</a>'
         )
     if not cards:
         return '<p class="wiki-note">No hay carreras con material disponible.</p>'
@@ -263,7 +262,7 @@ def on_config(config, **kwargs):
 def on_files(files, *, config, **kwargs):
     for path, career in complementary.items():
         if files.get_file_from_path(path):
-            raise PluginError(f"La ruta generada para Material complementario ya existe: {path}")
+            raise PluginError(f"La ruta generada para {COMPLEMENTARY_TITLE} ya existe: {path}")
         files.append(File.generated(config, path, content=f"# {career['name']}\n"))
     return files
 
@@ -296,6 +295,7 @@ def on_page_markdown(markdown, *, page, files, **kwargs):
     if path in plans:
         plan = plans[path]
         page.meta["title"] = plan["title"]
+        page.meta["wiki_year_selector"] = True
         content = plan_content(plan, resource_from)
         if path == "a121.md":
             content = content.replace("\n\n", '\n\n<span id="primer-ano"></span>\n\n', 1)
@@ -305,6 +305,7 @@ def on_page_markdown(markdown, *, page, files, **kwargs):
         year = next(year for year, source in archive.items() if path == source)
         page.meta["title"] = LEVELS[year]
         page.meta["search"] = {"exclude": True}
+        page.meta["wiki_section"] = "a121/"
         links = year_selector(
             (year_link(other, files.get_file_from_path(source).url_relative_to(page.file), year == other)
              for other, source in sorted(archive.items())),
@@ -318,19 +319,19 @@ def on_page_markdown(markdown, *, page, files, **kwargs):
         )
 
     if path == "ot.md":
-        page.meta["title"] = "Material complementario"
+        page.meta["title"] = COMPLEMENTARY_TITLE
         return markdown.rstrip() + "\n\n" + complementary_directory(page, files)
 
     if path in complementary:
         career = complementary[path]
-        page.meta.update(title=career["name"], wiki_parent={"path": "ot/", "title": "Material complementario"})
+        page.meta.update(title=career["name"], wiki_parent={"path": "ot/", "title": COMPLEMENTARY_TITLE})
         return markdown.rstrip() + "\n\n" + DRIVE_NOTE + "\n\n" + complementary_areas(career)
 
     if path.startswith("electivos/") and path != "electivos/index.md":
         first, _, body = markdown.partition("\n")
         old_title = EMOJI.sub("", first.strip("# ")).strip()
         category = Path(path).parent.name
-        title = AREAS.get(Path(path).stem, "Electivos libres")
+        title = AREAS.get(Path(path).stem, old_title)
         kind = {"obligatorios": "Electivos obligatorios", "opcionales": "Electivos opcionales"}.get(category)
         page.meta.update(title=f"{title} · {kind.lower()}" if kind else title,
                          wiki_parent={"path": "electivos/", "title": "Electivos"})

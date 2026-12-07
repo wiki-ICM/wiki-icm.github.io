@@ -53,19 +53,22 @@ plugins:
 
 hooks:
   - hooks/curriculum.py
+  - hooks/search.py
 
 watch:
   - hooks/curriculum.yml
   - hooks/complementary.yml
+  - hooks/search-worker.js
+
+exclude_docs: |
+  /assets/imagen.png
+  /assets/logof.png
 
 extra_css:
   - extra.css
 
-extra_javascript:
-  - assets/javascripts/curriculum.js
-
 extra:
-  wiki_version: "2.1"
+  wiki_version: "2.2"
   analytics:
     provider: google
     property: G-XTW4HZ64XJ

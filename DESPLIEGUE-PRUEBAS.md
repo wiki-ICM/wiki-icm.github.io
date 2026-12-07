@@ -74,8 +74,8 @@ Abre <http://localhost:8000/test/>. Este servidor es alternativo a
 Tras uno o varios commits en `ux/malla-prototipo`, repite únicamente
 `python scripts/publicar-pruebas.py --publicar`. No hace falta cambiar Pages.
 
-- La publicación rechaza cualquier otra rama fuente y exige que `origin`
-  corresponda al repositorio original.
+- La publicación acepta solo `ux/malla-prototipo`, `auditoria/test` o `release/wiki-2.2` y exige
+  que `origin` corresponda al repositorio original.
 - El remoto y el destino son fijos: `https://github.com/wiki-ICM/test.git` y
   `refs/heads/gh-pages`. El envío se hace desde un repositorio Git temporal
   aislado de la configuración del origen, sin redirecciones ni `--force`.

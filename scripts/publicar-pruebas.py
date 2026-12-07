@@ -15,7 +15,7 @@ from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_REPO = "wiki-ICM/wiki-icm.github.io"
-SOURCE_BRANCH = "ux/malla-prototipo"
+SOURCE_BRANCHES = ("ux/malla-prototipo", "auditoria/test", "release/wiki-2.2")
 TEST_REPO = "wiki-ICM/test"
 TEST_REMOTE = f"https://github.com/{TEST_REPO}.git"
 TEST_URL = "https://wiki-icm.github.io/test/"
@@ -31,8 +31,8 @@ def git_source(*args):
 
 
 def snapshot(target):
-    if git_source("branch", "--show-current") != SOURCE_BRANCH:
-        raise SystemExit(f"Publicación rechazada: la rama debe ser {SOURCE_BRANCH}.")
+    if git_source("branch", "--show-current") not in SOURCE_BRANCHES:
+        raise SystemExit(f"Publicación rechazada: la rama debe ser {' o '.join(SOURCE_BRANCHES)}.")
     origin = git_source("remote", "get-url", "origin").removesuffix(".git").lower()
     if origin not in {f"https://github.com/{SOURCE_REPO.lower()}", f"git@github.com:{SOURCE_REPO.lower()}"}:
         raise SystemExit(f"Publicación rechazada: origin debe ser {SOURCE_REPO}.")

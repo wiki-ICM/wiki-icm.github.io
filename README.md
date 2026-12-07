@@ -15,6 +15,7 @@ Las etiquetas identifican el código fuente exacto de cada versión estable.
 
 | Versión | Código fuente | Artefacto de GitHub Pages | Descripción |
 | --- | --- | --- | --- |
+| `v2.2.0` | Etiqueta `v2.2.0` | `gh-pages` | Mejora la navegación móvil, incorpora Informática y optimiza la búsqueda y la carga inicial. Mantiene GA4 con consentimiento. |
 | `v2.1.0` | Etiqueta `v2.1.0` | `gh-pages` | Analítica GA4 con consentimiento y medición de mallas y asignaturas. |
 | `v2.0.0` | `8fe7c98` | `2caf314` | Rediseño visual y reorganización de la navegación curricular. |
 | `v1.0.0` | `46c17ef` | `21db5ff` | Última versión estable antes del rediseño. |

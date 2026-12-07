@@ -1,5 +1,5 @@
-# El identificador de cada carrera determina su URL bajo /ot/.
-# Las áreas sin enlaces se omiten, igual que las carreras sin material.
+# El identificador de cada categoría o carrera determina su URL bajo /ot/.
+# Añade asignaturas dentro de «areas»; las áreas y categorías sin enlaces se omiten.
 licenciatura-en-matematicas:
   name: Licenciatura en Matemáticas
   description: Álgebra, geometría, topología y análisis.
@@ -23,3 +23,10 @@ licenciatura-en-matematicas:
     Análisis: []
     Lógica y fundamentos: []
     Matemática discreta: []
+informatica:
+  name: Informática
+  description: Material de estudio de Informática.
+  areas:
+    Asignaturas:
+      - name: Análisis de Datos
+        drive: https://drive.google.com/drive/folders/1R-t26GjeRCZFq36TYPIC8NdutAvGjIuO?usp=sharing
