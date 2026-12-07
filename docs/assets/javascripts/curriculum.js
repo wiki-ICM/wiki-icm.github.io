@@ -88,10 +88,7 @@ const menuButton = document.querySelector(".wiki-menu-toggle");
 const quickNav = document.getElementById("wiki-quick-nav");
 if (menuButton && quickNav) {
   const isOpen = () => menuButton.getAttribute("aria-expanded") === "true";
-  const setOpen = (open) => {
-    menuButton.setAttribute("aria-expanded", String(open));
-    quickNav.hidden = !open;
-  };
+  const setOpen = (open) => menuButton.setAttribute("aria-expanded", String(open));
   menuButton.addEventListener("click", () => setOpen(!isOpen()));
   quickNav.addEventListener("click", (event) => {
     if (isOpen() && event.target.closest("a")) setOpen(false);
@@ -107,5 +104,6 @@ if (menuButton && quickNav) {
       menuButton.focus();
     }
   });
+  matchMedia("(width < 48em)").addEventListener("change", () => setOpen(false));
   menuButton.dataset.ready = "";
 }

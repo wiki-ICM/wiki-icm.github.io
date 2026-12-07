@@ -73,6 +73,8 @@ body[data-md-color-scheme] {
 
 .wiki-header {
   --wiki-focus: var(--wiki-header-focus);
+  --wiki-header-gutter: 20px;
+  --wiki-header-width: 1040px;
   position: relative;
   background: var(--wiki-header);
   color: var(--wiki-header-text);
@@ -81,10 +83,16 @@ body[data-md-color-scheme] {
 
 .wiki-header .md-header__inner {
   position: relative;
-  width: min(100% - 40px, 1040px);
+  width: min(100% - 2 * var(--wiki-header-gutter), var(--wiki-header-width));
   min-height: 62px;
   padding: 0;
   gap: 12px;
+}
+
+.wiki-header--home .md-header__inner {
+  width: auto;
+  max-width: none;
+  margin-inline: max(var(--wiki-header-gutter), (100% - var(--wiki-header-width)) / 2) var(--wiki-header-gutter);
 }
 
 .md-skip { display: none; }
@@ -108,20 +116,15 @@ body[data-md-color-scheme] {
   color: inherit;
 }
 
-.wiki-header-start {
-  display: flex;
-  align-items: center;
-  gap: inherit;
-  margin-inline-end: auto;
-}
-
 .wiki-brand {
+  flex: none;
   gap: 10px;
   font-size: 19px;
   font-weight: 600;
   white-space: nowrap;
 }
 
+.wiki-brand:not(:has(+ .wiki-header-sections)) { margin-inline-end: auto; }
 .wiki-brand:hover { color: var(--wiki-header-focus); }
 .wiki-brand img { width: 34px; height: auto; }
 .wiki-logo--on-light, .wiki-header .wiki-sun { display: none; }
@@ -136,25 +139,13 @@ body[data-md-color-scheme] {
 .wiki-header :is(.wiki-search-open, .wiki-menu-toggle) { display: none; }
 .wiki-header [hidden] { display: none; }
 
-.wiki-explore { position: relative; }
-.wiki-header .wiki-menu-toggle[data-ready] { display: inline-flex; padding-inline: 8px; }
-.wiki-menu-label { display: inline-flex; align-items: center; gap: 4px; font: 500 14px var(--wiki-font); }
-.wiki-header .wiki-menu-label svg { width: 16px; height: 16px; }
-.wiki-menu-hamburger { display: none; }
+.wiki-header-sections { display: flex; align-self: stretch; margin-inline: auto; }
 .wiki-quick-nav {
   display: flex;
-  position: absolute;
-  z-index: 1;
-  inset-block-start: 100%;
-  inset-inline-start: 0;
-  flex-direction: column;
-  min-inline-size: 160px;
-  padding: 4px 12px;
-  border: 1px solid var(--wiki-header-hover);
-  border-radius: var(--wiki-radius);
-  background: var(--wiki-header);
+  gap: clamp(14px, 2vw, 26px);
 }
 .wiki-quick-nav a {
+  position: relative;
   display: flex;
   align-items: center;
   min-height: 44px;
@@ -164,6 +155,17 @@ body[data-md-color-scheme] {
   white-space: nowrap;
 }
 .wiki-quick-nav a:is(:hover, [aria-current]) { color: var(--wiki-header-focus); }
+
+@media (width >= 48em) {
+  .wiki-quick-nav a[aria-current]::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 8px;
+    height: 2px;
+    background: currentColor;
+  }
+}
 
 .wiki-header .md-search__overlay {
   background: color-mix(in srgb, var(--wiki-graphite) 48%, transparent);
@@ -441,8 +443,23 @@ body[data-md-color-scheme] {
 }
 
 @media (width < 48em) {
-  .wiki-menu-label { display: none; }
-  .wiki-menu-hamburger { display: inline-flex; }
+  .wiki-header-sections { position: relative; align-self: center; margin-inline: 0 auto; }
+  .wiki-header .wiki-menu-toggle[data-ready] { display: inline-flex; }
+  .wiki-quick-nav {
+    display: none;
+    position: absolute;
+    z-index: 1;
+    inset-block-start: 100%;
+    inset-inline-start: 0;
+    flex-direction: column;
+    gap: 0;
+    min-inline-size: 160px;
+    padding: 4px 12px;
+    border: 1px solid var(--wiki-header-hover);
+    border-radius: var(--wiki-radius);
+    background: var(--wiki-header);
+  }
+  .wiki-menu-toggle[aria-expanded="true"] + .wiki-quick-nav { display: flex; }
 
   .md-main__inner:has(.curriculum-grid) { width: calc(100% - 32px); }
   .md-content__inner:has(.curriculum-grid) { padding-block: 20px 28px; }
@@ -471,7 +488,8 @@ body[data-md-color-scheme] {
 }
 
 @media (max-width: 640px) {
-  .wiki-header .md-header__inner, .md-main__inner { width: calc(100% - 32px); }
+  .wiki-header { --wiki-header-gutter: 16px; }
+  .md-main__inner { width: calc(100% - 32px); }
   .wiki-header .md-header__inner { min-height: 58px; gap: 4px; }
   .wiki-brand { gap: 7px; font-size: 17px; }
   .wiki-brand img { width: 29px; }
