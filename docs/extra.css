@@ -292,11 +292,11 @@ body[data-md-color-scheme] {
 }
 .md-search-result__link[href^="https://drive.google.com/"] .md-search-result__icon {
   color: var(--wiki-accent);
-  --md-search-result-icon: var(--wiki-drive-icon);
 }
 .md-search-result__link[href^="https://drive.google.com/"] .md-search-result__icon::after {
   width: 16px;
   height: 16px;
+  mask: var(--wiki-drive-icon) center / contain no-repeat;
 }
 
 .md-typeset a.wiki-home-card, .md-typeset a.course-link,

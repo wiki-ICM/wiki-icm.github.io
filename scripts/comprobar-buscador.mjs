@@ -70,6 +70,8 @@ const [calculo] = await query("calculo i");
 assert.equal(textOf(calculo.title), "Cálculo I");
 assert.match(calculo.location, /^https:\/\/drive\.google\.com\/drive\/folders\//);
 assert.match(calculo.text, /Malla 2021 · Semestre 1; Malla 2025 · Semestre 1/);
+assert.equal(calculo.score, Math.max(...(await query("calculo i")).map(({ score }) => score)),
+  "La mejor coincidencia visible también debe ganar al pulsar Enter");
 
 const [galois] = await query("TEORIA DE GALOIS");
 assert.equal(textOf(galois.title), "Teoría de Galois");

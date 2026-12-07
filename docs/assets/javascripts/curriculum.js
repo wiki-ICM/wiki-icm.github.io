@@ -50,6 +50,7 @@ const searchToggle = document.getElementById("__search");
 if (searchButton && searchToggle) {
   const searchDialog = document.querySelector(".md-search");
   const searchInput = searchDialog.querySelector(".md-search__input");
+  const brand = document.querySelector(".wiki-brand");
   searchDialog.setAttribute("aria-label", "Búsqueda del sitio");
   // Material reads the query on keyup; paste and mobile IMEs may only emit input.
   searchInput.addEventListener("input", () => searchInput.dispatchEvent(new Event("keyup")));
@@ -61,8 +62,13 @@ if (searchButton && searchToggle) {
   });
   searchToggle.addEventListener("change", () => {
     searchButton.setAttribute("aria-expanded", String(searchToggle.checked));
-    if (!searchToggle.checked && searchButton.offsetWidth && searchDialog.contains(document.activeElement)) {
-      requestAnimationFrame(() => searchButton.focus());
+    if (!searchToggle.checked && searchDialog.contains(document.activeElement)) {
+      requestAnimationFrame(() => {
+        if (!searchToggle.checked &&
+            (searchDialog.contains(document.activeElement) || document.activeElement === document.body)) {
+          (searchButton.offsetWidth ? searchButton : brand).focus();
+        }
+      });
     }
   });
   searchButton.setAttribute("aria-expanded", String(searchToggle.checked));

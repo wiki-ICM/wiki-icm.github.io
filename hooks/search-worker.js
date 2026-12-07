@@ -62,6 +62,15 @@
         }
         others.push(group);
       }
+      // Material's Enter shortcut uses numeric score rather than display order.
+      if (exactCourses.length) {
+        const best = exactCourses[0][0];
+        let max = best.score;
+        for (const group of message.data.items) {
+          for (const item of group) max = Math.max(max, item.score);
+        }
+        best.score = max + 1;
+      }
       message.data.items = exactCourses.concat(exactPages, matchingCourses, others);
     }
     send(message);
