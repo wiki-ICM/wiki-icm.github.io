@@ -1,8 +1,9 @@
 <header class="md-header wiki-header{% if page and page.is_homepage %} wiki-header--home{% endif %}" data-md-component="header">
   <div class="md-header__inner md-grid">
     <a class="wiki-brand" href="{{ nav.homepage.url | url }}" aria-label="wiki-icm: inicio">
-      <img class="wiki-logo--on-graphite" src="{{ 'assets/wiki-w-graphite.svg' | url }}" alt="" width="34" height="21">
-      <img class="wiki-logo--on-light" src="{{ config.theme.logo | url }}" alt="" width="34" height="21">
+      <svg class="wiki-mark" aria-hidden="true" width="34" height="21" viewBox="12 15 176 108">
+        <use href="{{ 'assets/icons/wiki-logo.svg' | url }}#wiki-mark"></use>
+      </svg>
       <span>wiki-icm</span>
     </a>
     {% if page and not page.is_homepage %}

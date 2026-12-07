@@ -126,11 +126,9 @@ body[data-md-color-scheme] {
 
 .wiki-brand:not(:has(+ .wiki-header-sections)) { margin-inline-end: auto; }
 .wiki-brand:hover { color: var(--wiki-header-focus); }
-.wiki-brand img { width: 34px; height: auto; }
-.wiki-logo--on-light, .wiki-header .wiki-sun { display: none; }
-[data-md-color-scheme="wiki-dark"] .wiki-header .wiki-logo--on-light,
+.wiki-brand .wiki-mark { display: block; width: 34px; height: auto; color: var(--wiki-header-focus); }
+.wiki-header .wiki-sun { display: none; }
 [data-md-color-scheme="wiki-dark"] .wiki-header .wiki-sun { display: block; }
-[data-md-color-scheme="wiki-dark"] .wiki-header .wiki-logo--on-graphite,
 [data-md-color-scheme="wiki-dark"] .wiki-header .wiki-moon { display: none; }
 
 .wiki-header .wiki-control { min-width: 44px; margin: 0; padding: 0; opacity: 1; }
@@ -237,11 +235,7 @@ body[data-md-color-scheme] {
 }
 
 .wiki-welcome { padding: 18px 0 30px; text-align: center; }
-.wiki-welcome img { width: 136px; height: auto; margin: 0 auto 14px; }
-.wiki-welcome .wiki-logo--on-graphite { display: none; }
-.wiki-welcome .wiki-logo--on-light { display: block; }
-[data-md-color-scheme="wiki-dark"] .wiki-welcome .wiki-logo--on-graphite { display: block; }
-[data-md-color-scheme="wiki-dark"] .wiki-welcome .wiki-logo--on-light { display: none; }
+.wiki-welcome .wiki-mark { display: block; width: 136px; height: auto; margin: 0 auto 14px; color: var(--wiki-accent); }
 .md-typeset .wiki-welcome h1 { margin-bottom: 10px; font-size: 40px; }
 .md-typeset .wiki-welcome p { margin: 0; }
 .md-typeset .wiki-welcome p + p { margin-top: 2px; }
@@ -492,11 +486,11 @@ body[data-md-color-scheme] {
   .md-main__inner { width: calc(100% - 32px); }
   .wiki-header .md-header__inner { min-height: 58px; gap: 4px; }
   .wiki-brand { gap: 7px; font-size: 17px; }
-  .wiki-brand img { width: 29px; }
+  .wiki-brand .wiki-mark { width: 29px; }
   .md-content__inner { padding: 24px 0 32px; }
   .md-typeset h1 { font-size: 28px; }
   .wiki-welcome { padding: 2px 0 20px; }
-  .wiki-welcome img { width: 104px; margin-bottom: 10px; }
+  .wiki-welcome .wiki-mark { width: 104px; margin-bottom: 10px; }
   .md-typeset .wiki-welcome h1 { margin-bottom: 7px; font-size: 36px; }
   .wiki-home-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .wiki-complementary-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }

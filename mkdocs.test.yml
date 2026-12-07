@@ -5,6 +5,8 @@ hooks:
   - hooks/curriculum.py
   - hooks/search.py
 
+extra_javascript: []
+
 # Conservar los originales en fuentes; no copiar recursos históricos a test.
 exclude_docs: |
   /googlea36858026dff653f.html

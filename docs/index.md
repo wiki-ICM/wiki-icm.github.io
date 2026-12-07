@@ -4,8 +4,9 @@ description: Repositorio de Ingeniería Civil Matemática de la Universidad de C
 ---
 
 <div class="wiki-welcome">
-  <img class="wiki-logo--on-light" src="assets/wiki-w.svg" alt="" width="136" height="83">
-  <img class="wiki-logo--on-graphite" src="assets/wiki-w-graphite.svg" alt="" width="136" height="83">
+  <svg class="wiki-mark" aria-hidden="true" width="136" height="83" viewBox="12 15 176 108">
+    <use href="assets/icons/wiki-logo.svg#wiki-mark"></use>
+  </svg>
   <h1 id="wiki-icm">Wiki-ICM</h1>
   <p>Repositorio de Ingeniería Civil Matemática.</p>
   <p class="wiki-note">Universidad de Concepción.</p>

@@ -278,6 +278,7 @@ def on_page_markdown(markdown, *, page, files, **kwargs):
     if path in plans:
         plan = plans[path]
         page.meta["title"] = plan["title"]
+        page.meta["wiki_year_selector"] = True
         content = plan_content(plan, resource_from)
         if path == "a121.md":
             content = content.replace("\n\n", '\n\n<span id="primer-ano"></span>\n\n', 1)

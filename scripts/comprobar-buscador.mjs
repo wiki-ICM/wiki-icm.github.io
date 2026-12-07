@@ -62,7 +62,7 @@ for (const [accented, plain] of [
 }
 
 const textOf = (html) => html.replace(/<[^>]*>/g, "");
-const folders = index.docs.filter(({ wikiCourse }) => wikiCourse?.url.startsWith("https://drive.google.com/"));
+const folders = index.docs.filter(({ wikiCourse, location }) => wikiCourse && location.startsWith("https://drive.google.com/"));
 const folderIDs = folders.map(({ location }) => new URL(location).pathname);
 assert.equal(new Set(folderIDs).size, folders.length, "Carpetas de Drive duplicadas");
 

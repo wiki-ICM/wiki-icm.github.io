@@ -14,26 +14,58 @@ from mkdocs.plugins import event_priority
 
 
 WORKER = re.compile(r"assets/javascripts/workers/search\.[0-9a-f]+\.min\.js")
+BUNDLE = re.compile(r"assets/javascripts/bundle\.[0-9a-f]+\.min\.js")
 NORMALIZER = Path(__file__).with_name("search-worker.js")
 LUNR = "assets/javascripts/lunr/"
 SPANISH_LUNR = {"min/lunr.es.min.js", "min/lunr.stemmer.support.min.js"}
 
+# Material 9.8.2 initializes both the worker and its index on navigation. Keep
+# its existing UI/keyboard integration but connect that worker on first use.
+# Validate the exact upstream code so an upgrade cannot silently break search.
+EAGER = (
+    b'let r=Mn(e);return L($(location.protocol!=="file:"),Je("search")).pipe(Re(o=>o),b(()=>t))'
+    b'.subscribe(({config:o,docs:n})=>r.next({type:0,data:{config:o,docs:n,options:{suggest:V("search.suggest")}}})),r'
+)
+LAZY = (
+    b'const bridge=new T;Je("search").pipe(Re(Boolean)).subscribe(()=>{'
+    b'const worker=Mn(e);worker.subscribe(msg=>bridge.next(msg));'
+    b'bridge.subscribe(msg=>{if(msg.type===2)worker.next(msg)});'
+    b't.subscribe(({config,docs})=>worker.next({type:0,data:{config,docs,options:{suggest:V("search.suggest")}}}));'
+    b'});return bridge'
+)
+VERSIONED = {"extra.css", "assets/javascripts/curriculum.js", "assets/javascripts/year-selector.js"}
+
+
+def fingerprint(file, content):
+    path = PurePosixPath(file.src_uri)
+    digest = sha256(content).hexdigest()[:12]
+    file.dest_uri = str(path.with_name(f"{path.name.split('.', 1)[0]}.wiki-{digest}{path.suffix}"))
+    file.content_bytes = content
+
+
+def theme_asset(files, pattern):
+    matching = [file for file in files if pattern.fullmatch(file.src_uri)]
+    if len(matching) != 1:
+        raise PluginError(f"No se pudo identificar el recurso de Material: {pattern.pattern}")
+    file = matching[0]
+    if source_map := files.get_file_from_path(file.src_uri + ".map"):
+        files.remove(source_map)
+    return file, file.content_bytes.rsplit(b"\n//# sourceMappingURL=", 1)[0]
+
 
 def on_files(files, *, config):
-    workers = [file for file in files if WORKER.fullmatch(file.src_uri)]
-    if len(workers) != 1:
-        raise PluginError("No se pudo identificar el worker de búsqueda de Material.")
-
-    worker = workers[0]
     # Material's map cannot describe the prepended worker code.
-    source = worker.content_bytes.rsplit(b"\n//# sourceMappingURL=", 1)[0]
-    content = NORMALIZER.read_bytes() + b"\n" + source
-    fingerprint = sha256(content).hexdigest()[:12]
-    # Give the modified worker a new URL, keeping Material's relative Lunr imports.
-    worker.dest_uri = str(PurePosixPath(worker.src_uri).with_name(f"search.wiki-{fingerprint}.js"))
-    worker.content_bytes = content
-    if source_map := files.get_file_from_path(worker.src_uri + ".map"):
-        files.remove(source_map)
+    worker, source = theme_asset(files, WORKER)
+    fingerprint(worker, NORMALIZER.read_bytes() + b"\n" + source)
+
+    bundle, source = theme_asset(files, BUNDLE)
+    if source.count(EAGER) != 1:
+        raise PluginError("Cambió el arranque de la búsqueda de Material: revisar la carga diferida.")
+    fingerprint(bundle, source.replace(EAGER, LAZY))
+
+    for path in VERSIONED:
+        asset = files.get_file_from_path(path)
+        fingerprint(asset, asset.content_bytes)
 
     if config.plugins["material/search"].config.lang == ["es"]:
         # Material's worker only imports these two files for a Spanish index.
@@ -44,14 +76,14 @@ def on_files(files, *, config):
 
 def on_env(env, *, files, config):
     material_url = env.filters["url"]
+    paths = {file.src_uri: file.dest_uri for file in files if file.src_uri in VERSIONED
+             or WORKER.fullmatch(file.src_uri) or BUNDLE.fullmatch(file.src_uri)}
 
     @pass_context
-    def search_worker_url(context, value):
-        if WORKER.fullmatch(str(value)):
-            value = files.get_file_from_path(value).dest_uri
-        return material_url(context, value)
+    def versioned_url(context, value):
+        return material_url(context, paths.get(str(value), value))
 
-    env.filters["url"] = search_worker_url
+    env.filters["url"] = versioned_url
 
 
 def course_rows(site, location):
@@ -109,7 +141,7 @@ def course_documents(site, docs):
             "location": drive or f"{page}?asignatura={number}",
             "title": escape(" / ".join(names)),
             "text": f"<p>{escape('; '.join(contexts))}</p>",
-            "wikiCourse": {"url": drive or page, "names": names},
+            "wikiCourse": {"names": names},
         }
 
 

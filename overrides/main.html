@@ -1,5 +1,12 @@
 {% extends "base.html" %}
 
+{% block fonts %}
+  {{ super() }}
+  {% if config.extra.wiki_experimental %}
+    <link rel="preload" href="{{ 'assets/fonts/inter-latin.woff2' | url }}" as="font" type="font/woff2" crossorigin>
+  {% endif %}
+{% endblock %}
+
 {% block extrahead %}
   {{ super() }}
   {% if config.extra.wiki_experimental %}
@@ -40,4 +47,14 @@
 
 {% block footer %}
   <footer class="wiki-footer">Proyecto colaborativo de estudiantes de Ingeniería Civil Matemática.</footer>
+{% endblock %}
+
+{% block scripts %}
+  {{ super() }}
+  {% if config.extra.wiki_experimental %}
+    <script src="{{ 'assets/javascripts/curriculum.js' | url }}"></script>
+  {% endif %}
+  {% if page and page.meta.wiki_year_selector %}
+    <script src="{{ 'assets/javascripts/year-selector.js' | url }}"></script>
+  {% endif %}
 {% endblock %}

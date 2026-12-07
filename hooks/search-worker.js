@@ -43,7 +43,10 @@
         const item = group[0];
         const course = item.wikiCourse;
         if (course) {
-          item.location = course.url;
+          // Keep Drive URLs intact, including their original sharing query.
+          if (!item.location.startsWith("https://")) {
+            item.location = item.location.split("?asignatura=", 1)[0];
+          }
           if (course.names.some((name) => words(normalize(name)) === courseQuery)) {
             exactCourses.push(group);
             continue;
