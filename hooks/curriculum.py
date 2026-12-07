@@ -311,7 +311,7 @@ def on_page_markdown(markdown, *, page, files, **kwargs):
         first, _, body = markdown.partition("\n")
         old_title = EMOJI.sub("", first.strip("# ")).strip()
         category = Path(path).parent.name
-        title = AREAS.get(Path(path).stem, "Electivos libres")
+        title = AREAS.get(Path(path).stem, old_title)
         kind = {"obligatorios": "Electivos obligatorios", "opcionales": "Electivos opcionales"}.get(category)
         page.meta.update(title=f"{title} · {kind.lower()}" if kind else title,
                          wiki_parent={"path": "electivos/", "title": "Electivos"})

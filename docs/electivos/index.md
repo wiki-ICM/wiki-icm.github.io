@@ -36,8 +36,4 @@ Elige el área y el tipo de electivo para consultar sus asignaturas.
 </div>
 </section>
 
-<div class="wiki-elective-free" markdown="span">
-[Electivos libres](libres.md){ .wiki-directory-link }
-</div>
-
 </div>

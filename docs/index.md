@@ -19,7 +19,7 @@ description: Repositorio estudiantil de Ingeniería Civil Matemática de la Univ
     <span><span class="wiki-card-title">Malla 2025</span><span class="wiki-card-description">Plan de estudios 2025.</span></span>
   </a>
   <a class="wiki-home-card" href="electivos/">
-    <span><span class="wiki-card-title">Electivos</span><span class="wiki-card-description">Especialidad y electivos libres.</span></span>
+    <span><span class="wiki-card-title">Electivos</span><span class="wiki-card-description">Electivos de especialidad.</span></span>
   </a>
   <a class="wiki-home-card" href="ot/">
     <span><span class="wiki-card-title">Material complementario</span><span class="wiki-card-description">Otros ramos y recursos.</span></span>

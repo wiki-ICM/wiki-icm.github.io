@@ -244,7 +244,7 @@ body[data-md-color-scheme] {
 .curriculum-grid { gap: 24px; }
 
 .md-typeset a.wiki-home-card, .md-typeset a.course-link,
-.wiki-course-unavailable, .wiki-elective-area, .wiki-elective-free {
+.wiki-course-unavailable, .wiki-elective-area {
   border: 1px solid var(--wiki-border);
   border-radius: var(--wiki-radius);
   background: var(--wiki-surface);
@@ -264,7 +264,7 @@ body[data-md-color-scheme] {
 .wiki-card-description { display: block; margin-top: 3px; color: var(--wiki-muted); font-size: 14px; }
 
 /* Decorative destination icons; CSS keeps them out of the link text and search index. */
-:is(.wiki-home-card, .wiki-elective-free a, .wiki-course-row[href^="https://drive.google.com/"])::after {
+:is(.wiki-home-card, .wiki-course-row[href^="https://drive.google.com/"])::after {
   content: "";
   display: block;
   flex: 0 0 16px;
@@ -273,7 +273,7 @@ body[data-md-color-scheme] {
   background-color: var(--wiki-accent);
   mask: var(--wiki-link-icon) center / contain no-repeat;
 }
-:is(.wiki-home-card, .wiki-elective-free a) {
+.wiki-home-card {
   --wiki-link-icon: url("assets/icons/arrow-right.svg");
 }
 .wiki-course-row[href^="https://drive.google.com/"] {
@@ -408,8 +408,6 @@ body[data-md-color-scheme] {
   font-size: 15px;
 }
 .md-typeset .wiki-elective-links a:hover { color: var(--wiki-text); }
-.wiki-elective-free { margin-top: 4px; }
-.md-typeset .wiki-elective-free a { padding-inline: 16px; font-weight: 500; }
 
 @media (min-width: 60em) {
   .wiki-brand { margin-right: 0; }
