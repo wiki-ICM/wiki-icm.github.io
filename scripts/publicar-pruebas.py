@@ -61,7 +61,7 @@ def build_experimental(source, output, cache):
     )
     if config.site_url != TEST_URL or config.extra.get("wiki_experimental") is not True:
         raise SystemExit("El perfil compilado no corresponde a /test/.")
-    if config.extra.get("analytics") or config.extra.get("consent"):
+    if config.extra.get("analytics") or config.extra.get("consent") or config.extra.get("goatcounter"):
         raise SystemExit("La analítica y el consentimiento deben estar desactivados en /test/.")
     if (source / FONTS).is_dir():
         shutil.copytree(source / FONTS, cache / "fonts")
@@ -78,7 +78,7 @@ def build_experimental(source, output, cache):
         html = BeautifulSoup(page.read_text(encoding="utf-8"), "html.parser")
         if not html.select_one('meta[name="robots"][content="noindex"]'):
             raise SystemExit(f"Falta noindex: {page.relative_to(output)}")
-        if html.select_one("#__analytics, #__consent"):
+        if html.select_one("#__analytics, #__consent, script[data-goatcounter]"):
             raise SystemExit(f"Analítica o consentimiento presentes en /test/: {page.relative_to(output)}")
         banner = html.select_one(".wiki-experimental")
         if not banner or banner.get_text(strip=True) != "Versión experimental de Wiki-ICM" or banner.find("a"):

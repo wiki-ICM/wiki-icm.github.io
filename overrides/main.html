@@ -7,6 +7,9 @@
 
 {% block extrahead %}
   {{ super() }}
+  {% if config.extra.goatcounter and not config.extra.wiki_experimental %}
+    <script data-goatcounter="{{ config.extra.goatcounter }}" async src="//gc.zgo.at/count.js"></script>
+  {% endif %}
   {% if config.extra.wiki_experimental %}
     <meta name="robots" content="noindex">
   {% endif %}
@@ -48,9 +51,6 @@
     Proyecto colaborativo de estudiantes de Ingeniería Civil Matemática.
     {% if config.extra.wiki_version %}
       <span>Versión {{ config.extra.wiki_version }}.</span>
-    {% endif %}
-    {% if config.extra.consent %}
-      <a href="#__consent">Preferencias de cookies</a>
     {% endif %}
   </footer>
 {% endblock %}

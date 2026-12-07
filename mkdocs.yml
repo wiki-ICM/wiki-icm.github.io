@@ -68,16 +68,5 @@ extra_css:
   - extra.css
 
 extra:
-  wiki_version: "2.2.1"
-  analytics:
-    provider: google
-    property: G-XTW4HZ64XJ
-  consent:
-    title: Cookies de analítica
-    description: >
-      Con tu permiso, usamos Google Analytics para saber qué páginas, mallas y
-      materiales se consultan. Puedes rechazar la analítica sin perder acceso
-      y cambiar tu elección desde el pie de página.
-    actions:
-      - accept
-      - reject
+  wiki_version: "2.3"
+  goatcounter: https://wiki-icm.goatcounter.com/count
