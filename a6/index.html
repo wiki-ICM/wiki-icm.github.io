@@ -60,7 +60,21 @@
     
   
   
-    <script data-goatcounter="https://wiki-icm.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+    <script>
+      (() => {
+        if (location.origin !== "https://wiki-icm.github.io" ||
+            /^\/test(?:\/|$)/i.test(location.pathname) ||
+            navigator.globalPrivacyControl === true ||
+            ["1", "yes"].includes(navigator.doNotTrack) ||
+            ["1", "yes"].includes(window.doNotTrack)) return;
+
+        const script = document.createElement("script");
+        script.dataset.goatcounter = "https://wiki-icm.goatcounter.com/count";
+        script.async = true;
+        script.src = "../assets/javascripts/count.js";
+        document.head.append(script);
+      })();
+    </script>
   
   
 
