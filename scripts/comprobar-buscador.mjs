@@ -73,7 +73,7 @@ assert.match(calculo.text, /Malla 2021 · Semestre 1; Malla 2025 · Semestre 1/)
 
 const [galois] = await query("TEORIA DE GALOIS");
 assert.equal(textOf(galois.title), "Teoría de Galois");
-assert.match(galois.text, /Material complementario · Licenciatura en Matemáticas · Álgebra/);
+assert.match(galois.text, /Recursos complementarios · Licenciatura en Matemáticas · Álgebra/);
 
 const [electivo] = await query("ecuaciones diferenciales parciales y aplicaciones i");
 assert.equal(textOf(electivo.title), "Ecuaciones Diferenciales Parciales y Aplicaciones I");
@@ -94,7 +94,7 @@ assert.match(economia.text, /Sin material disponible/);
 for (const [name, location] of [
   ["malla 2025", "a125/"],
   ["electivos", "electivos/"],
-  ["material complementario", "ot/"],
+  ["recursos complementarios", "ot/"],
 ]) {
   const [page] = await query(name);
   assert.equal(page.location, location);

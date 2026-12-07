@@ -26,6 +26,7 @@ AREAS = {
     "estadistica": "Estadística y Procesos Estocásticos",
     "opti": "Optimización y Control",
 }
+COMPLEMENTARY_TITLE = "Recursos complementarios"
 DRIVE_NOTE = '<p class="wiki-note">Los enlaces de asignaturas abren Google Drive.</p>'
 
 
@@ -244,7 +245,7 @@ def on_config(config, **kwargs):
 def on_files(files, *, config, **kwargs):
     for path, career in complementary.items():
         if files.get_file_from_path(path):
-            raise PluginError(f"La ruta generada para Material complementario ya existe: {path}")
+            raise PluginError(f"La ruta generada para {COMPLEMENTARY_TITLE} ya existe: {path}")
         files.append(File.generated(config, path, content=f"# {career['name']}\n"))
     return files
 
@@ -299,12 +300,12 @@ def on_page_markdown(markdown, *, page, files, **kwargs):
         )
 
     if path == "ot.md":
-        page.meta["title"] = "Material complementario"
+        page.meta["title"] = COMPLEMENTARY_TITLE
         return markdown.rstrip() + "\n\n" + complementary_directory(page, files)
 
     if path in complementary:
         career = complementary[path]
-        page.meta.update(title=career["name"], wiki_parent={"path": "ot/", "title": "Material complementario"})
+        page.meta.update(title=career["name"], wiki_parent={"path": "ot/", "title": COMPLEMENTARY_TITLE})
         return markdown.rstrip() + "\n\n" + DRIVE_NOTE + "\n\n" + complementary_areas(career)
 
     if path.startswith("electivos/") and path != "electivos/index.md":

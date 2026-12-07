@@ -65,7 +65,7 @@ def course_rows(site, location):
             if row.find_parent(class_="wiki-orientations"):
                 context += " · Orientación"
         elif area := row.find_parent(class_="wiki-complementary-area"):
-            context = f"Material complementario · {title} · {area.h2.get_text(' ', strip=True)}"
+            context = f"Recursos complementarios · {title} · {area.h2.get_text(' ', strip=True)}"
         else:
             crumb = article.select_one(".wiki-crumbs [aria-current=page]")
             context = crumb.get_text(" ", strip=True) if crumb else title
