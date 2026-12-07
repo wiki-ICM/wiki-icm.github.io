@@ -55,121 +55,12 @@
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
-  
-
-
-  
-<script id="__analytics">
-function __md_analytics() {
-  const property = "G-XTW4HZ64XJ";
-  const origin = "https://wiki-icm.github.io";
-  const disabled = `ga-disable-${property}`;
-  const isProduction = ({ origin: host, pathname }) =>
-    host === origin && !/^\/test(?:\/|$)/i.test(pathname);
-  const canMeasure = () => isProduction(location) && __md_get("__consent")?.analytics === true;
-  if (!canMeasure()) return;
-
-  document.addEventListener("DOMContentLoaded", () => {
-    let activePage;
-    let started = false;
-    const gtag = function () { window.dataLayer.push(arguments); };
-    const syncConsent = () => {
-      const allowed = canMeasure();
-      window[disabled] = !allowed;
-      return allowed;
-    };
-    const view = () => {
-      if (!syncConsent()) {
-        activePage = undefined;
-        return;
-      }
-      const canonical = document.querySelector('link[rel="canonical"]');
-      if (!canonical) return;
-      const url = new URL(canonical.href);
-      if (!isProduction(url)) return;
-
-      // Only use the published route, never search text, query strings or fragments.
-      const page = url.origin + url.pathname;
-      if (page === activePage) return;
-      const referrer = activePage || (document.referrer ? new URL(document.referrer).origin : "");
-      activePage = page;
-
-      if (!started) {
-        window.dataLayer = window.dataLayer || [];
-        gtag("consent", "default", {
-          analytics_storage: "granted",
-          ad_storage: "denied",
-          ad_user_data: "denied",
-          ad_personalization: "denied"
-        });
-      }
-      // Set these before Google tag initialization as well as on later routes.
-      gtag("set", { send_page_view: false, page_location: page, page_referrer: referrer });
-      if (!started) {
-        started = true;
-        gtag("js", new Date());
-        gtag("config", property, {
-          send_page_view: false,
-          allow_google_signals: false,
-          allow_ad_personalization_signals: false
-        });
-        const tag = document.createElement("script");
-        tag.async = true;
-        tag.src = `https://www.googletagmanager.com/gtag/js?id=${property}`;
-        document.head.append(tag);
-      }
-      gtag("event", "page_view");
-      const plan = document.querySelector(".wiki-plan [data-curriculum-plan]");
-      if (plan) gtag("event", "curriculum_view", { curriculum_plan: plan.dataset.curriculumPlan });
-    };
-
-    const trackClick = (event) => {
-      if (event.button !== (event.type === "auxclick" ? 1 : 0)) return;
-      const link = event.target.closest?.("a[href]");
-      if (!link || !activePage || !syncConsent()) return;
-
-      const selector = link.closest("[data-curriculum-plan]");
-      if (selector && link.dataset.selectYear) {
-        gtag("event", "curriculum_year_select", {
-          curriculum_plan: selector.dataset.curriculumPlan,
-          curriculum_year: link.dataset.selectYear
-        });
-      } else if (link.protocol === "https:" && link.hostname === "drive.google.com") {
-        const context = {};
-        const plan = document.querySelector("[data-curriculum-plan]");
-        const year = link.closest(".curriculum-grid")?.dataset.year;
-        if (plan) context.curriculum_plan = plan.dataset.curriculumPlan;
-        if (year) context.curriculum_year = year;
-        if (link.dataset.courseId) context.course_id = link.dataset.courseId;
-        gtag("event", "drive_click", context);
-      }
-    };
-
-    // Material emits document$ on initial load and on instant page replacements.
-    document$.subscribe(view);
-    location$.subscribe(syncConsent);
-    document.addEventListener("click", trackClick, true);
-    document.addEventListener("auxclick", trackClick, true);
-    document.forms.consent.addEventListener("reset", () => { window[disabled] = true; }, true);
-    document.forms.consent.addEventListener("submit", () => {
-      if (!document.forms.consent.elements.analytics.checked) window[disabled] = true;
-    }, true);
-    addEventListener("storage", syncConsent);
-    addEventListener("pageshow", (event) => {
-      if (event.persisted) {
-        activePage = undefined;
-        view();
-      }
-    });
-  }, { once: true });
-}
-</script>
-  
-    <script>if("undefined"!=typeof __md_analytics){var consent=__md_get("__consent");consent&&consent.analytics&&__md_analytics()}</script>
-  
 
     
     
+  
+  
+    <script data-goatcounter="https://wiki-icm.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   
   
 
@@ -386,8 +277,6 @@ function __md_analytics() {
 
 
 
-  
-
 
 
 
@@ -405,10 +294,7 @@ function __md_analytics() {
   <footer class="wiki-footer">
     Proyecto colaborativo de estudiantes de Ingeniería Civil Matemática.
     
-      <span>Versión 2.2.1.</span>
-    
-    
-      <a href="#__consent">Preferencias de cookies</a>
+      <span>Versión 2.3.</span>
     
   </footer>
 
@@ -417,67 +303,6 @@ function __md_analytics() {
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
-    
-      <div class="md-consent" data-md-component="consent" id="__consent" hidden>
-        <div class="md-consent__overlay"></div>
-        <aside class="md-consent__inner">
-          <form class="md-consent__form md-grid md-typeset" name="consent">
-            
-
-
-
-  
-
-<h4>Cookies de analítica</h4>
-<p>Con tu permiso, usamos Google Analytics para saber qué páginas, mallas y materiales se consultan. Puedes rechazar la analítica sin perder acceso y cambiar tu elección desde el pie de página.
-</p>
-<input class="md-toggle" type="checkbox" id="__settings" checked>
-<div class="md-consent__settings">
-  <ul class="task-list">
-    
-    
-      
-        
-  
-  
-    
-    
-  
-  <li class="task-list-item">
-    <label class="task-list-control">
-      <input type="checkbox" name="analytics" checked>
-      <span class="task-list-indicator"></span>
-      Google Analytics
-    </label>
-  </li>
-
-      
-    
-    
-      
-    
-    
-  </ul>
-</div>
-<div class="md-consent__controls">
-  
-    
-      <button class="md-button md-button--primary">Aceptar</button>
-    
-    
-    
-  
-    
-    
-      <button type="reset" class="md-button md-button--primary">Rechazar</button>
-    
-    
-  
-</div>
-          </form>
-        </aside>
-      </div>
-      <script>var consent=__md_get("__consent");if(consent)for(var input of document.forms.consent.elements)input.name&&(input.checked=consent[input.name]||!1);else"file:"!==location.protocol&&setTimeout((function(){document.querySelector("[data-md-component=consent]").hidden=!1}),250);var form=document.forms.consent;for(var action of["submit","reset"])form.addEventListener(action,(function(e){if(e.preventDefault(),"reset"===e.type)for(var n of document.forms.consent.elements)n.name&&(n.checked=!1);__md_set("__consent",Object.fromEntries(Array.from(new FormData(form).keys()).map((function(e){return[e,!0]})))),location.hash="",location.reload()}))</script>
     
     
       
