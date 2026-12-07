@@ -1,4 +1,15 @@
 // The URL is the year state, including when navigating Back from Drive.
+function revealYear(link) {
+  const selector = link?.parentElement;
+  if (!selector || selector.scrollWidth <= selector.clientWidth) return;
+
+  // Scroll only the selector, without moving the page away from a deep link.
+  const viewport = selector.getBoundingClientRect();
+  const tab = link.getBoundingClientRect();
+  if (tab.left < viewport.left) selector.scrollLeft += tab.left - viewport.left;
+  else if (tab.right > viewport.right) selector.scrollLeft += tab.right - viewport.right;
+}
+
 const plan = document.querySelector(".wiki-plan");
 if (plan) {
   const links = [...plan.querySelectorAll("[data-select-year]")];
@@ -13,6 +24,7 @@ if (plan) {
       else link.removeAttribute("aria-current");
     }
     plan.dataset.enhanced = "";
+    revealYear(links.find(link => link.dataset.selectYear === year));
   };
   for (const link of links) {
     link.addEventListener("click", (event) => {
@@ -27,6 +39,8 @@ if (plan) {
   addEventListener("popstate", markYear);
   addEventListener("pageshow", markYear);
   markYear();
+  new ResizeObserver(() => revealYear(links.find(link => link.hasAttribute("aria-current"))))
+    .observe(links[0].parentElement);
 }
 
 // Keep Material's search index and palette persistence; use real buttons
@@ -74,7 +88,10 @@ const menuButton = document.querySelector(".wiki-menu-toggle");
 const quickNav = document.getElementById("wiki-quick-nav");
 if (menuButton && quickNav) {
   const isOpen = () => menuButton.getAttribute("aria-expanded") === "true";
-  const setOpen = (open) => menuButton.setAttribute("aria-expanded", String(open));
+  const setOpen = (open) => {
+    menuButton.setAttribute("aria-expanded", String(open));
+    quickNav.hidden = !open;
+  };
   menuButton.addEventListener("click", () => setOpen(!isOpen()));
   quickNav.addEventListener("click", (event) => {
     if (isOpen() && event.target.closest("a")) setOpen(false);
@@ -90,6 +107,5 @@ if (menuButton && quickNav) {
       menuButton.focus();
     }
   });
-  matchMedia("(min-width: 60em)").addEventListener("change", () => setOpen(false));
   menuButton.dataset.ready = "";
 }
