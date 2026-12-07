@@ -74,11 +74,13 @@ def build_experimental(source, output, cache):
 
     if any((output / path).exists() for path in ("CNAME", ".github", ".git")):
         raise SystemExit("El artefacto contiene configuración de repositorio o de dominio.")
+    if (output / "assets/javascripts/count.js").exists():
+        raise SystemExit("El artefacto experimental contiene el script de GoatCounter.")
     for page in output.rglob("*.html"):
         html = BeautifulSoup(page.read_text(encoding="utf-8"), "html.parser")
         if not html.select_one('meta[name="robots"][content="noindex"]'):
             raise SystemExit(f"Falta noindex: {page.relative_to(output)}")
-        if html.select_one("#__analytics, #__consent, script[data-goatcounter]"):
+        if html.select_one("#__analytics, #__consent, script[data-goatcounter]") or "goatcounter.com/count" in str(html):
             raise SystemExit(f"Analítica o consentimiento presentes en /test/: {page.relative_to(output)}")
         banner = html.select_one(".wiki-experimental")
         if not banner or banner.get_text(strip=True) != "Versión experimental de Wiki-ICM" or banner.find("a"):

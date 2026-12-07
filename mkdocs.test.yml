@@ -6,6 +6,7 @@ exclude_docs: |
   /googlea36858026dff653f.html
   /assets/imagen.png
   /assets/logof.png
+  /assets/javascripts/count.js
 
 extra:
   wiki_experimental: true

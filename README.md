@@ -49,7 +49,6 @@ Consulta [Mantenimiento del rediseño](REDISENO.md) y el
 
 ## Analítica
 
-MkDocs Material integra el flujo GA4 `G-XTW4HZ64XJ` sin un contenedor de
-Google Tag Manager. Solo mide en producción tras aceptar las cookies de
-analítica, y no envía términos de búsqueda ni URLs de Drive. Consulta
-[configuración, validación e informes de GA4](ANALITICA.md).
+La versión 2.3 usa GoatCounter sin cookies y solo en producción. Consulta
+[configuración, exclusión voluntaria y verificación de GoatCounter](GOATCOUNTER.md).
+La [documentación de GA4](ANALITICA.md) corresponde a versiones anteriores.

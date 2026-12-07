@@ -8,7 +8,21 @@
 {% block extrahead %}
   {{ super() }}
   {% if config.extra.goatcounter and not config.extra.wiki_experimental %}
-    <script data-goatcounter="{{ config.extra.goatcounter }}" async src="//gc.zgo.at/count.js"></script>
+    <script>
+      (() => {
+        if (location.origin !== "https://wiki-icm.github.io" ||
+            /^\/test(?:\/|$)/i.test(location.pathname) ||
+            navigator.globalPrivacyControl === true ||
+            ["1", "yes"].includes(navigator.doNotTrack) ||
+            ["1", "yes"].includes(window.doNotTrack)) return;
+
+        const script = document.createElement("script");
+        script.dataset.goatcounter = {{ config.extra.goatcounter | tojson }};
+        script.async = true;
+        script.src = {{ ("assets/javascripts/count.js" | url) | tojson }};
+        document.head.append(script);
+      })();
+    </script>
   {% endif %}
   {% if config.extra.wiki_experimental %}
     <meta name="robots" content="noindex">
