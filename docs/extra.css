@@ -237,7 +237,7 @@ body[data-md-color-scheme] {
 }
 
 .wiki-welcome { padding: 18px 0 30px; text-align: center; }
-.wiki-welcome img { display: block; width: 136px; height: auto; margin: 0 auto 14px; }
+.wiki-welcome img { width: 136px; height: auto; margin: 0 auto 14px; }
 .wiki-welcome .wiki-logo--on-graphite { display: none; }
 .wiki-welcome .wiki-logo--on-light { display: block; }
 [data-md-color-scheme="wiki-dark"] .wiki-welcome .wiki-logo--on-graphite { display: block; }
@@ -498,9 +498,8 @@ body[data-md-color-scheme] {
   .wiki-welcome { padding: 2px 0 20px; }
   .wiki-welcome img { width: 104px; margin-bottom: 10px; }
   .md-typeset .wiki-welcome h1 { margin-bottom: 7px; font-size: 36px; }
-  .wiki-home-grid { grid-template-columns: minmax(0, 1fr); }
+  .wiki-home-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .wiki-complementary-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .wiki-home-grid { gap: 8px; }
   .md-typeset a.wiki-home-card { min-height: 68px; padding: 9px 13px; }
   .wiki-card-title { font-size: 18px; }
   .wiki-card-description { margin-top: 1px; }

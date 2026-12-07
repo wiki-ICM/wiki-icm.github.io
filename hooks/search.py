@@ -15,6 +15,8 @@ from mkdocs.plugins import event_priority
 
 WORKER = re.compile(r"assets/javascripts/workers/search\.[0-9a-f]+\.min\.js")
 NORMALIZER = Path(__file__).with_name("search-worker.js")
+LUNR = "assets/javascripts/lunr/"
+SPANISH_LUNR = {"min/lunr.es.min.js", "min/lunr.stemmer.support.min.js"}
 
 
 def on_files(files, *, config):
@@ -23,11 +25,21 @@ def on_files(files, *, config):
         raise PluginError("No se pudo identificar el worker de búsqueda de Material.")
 
     worker = workers[0]
-    content = NORMALIZER.read_bytes() + b"\n" + worker.content_bytes
+    # Material's map cannot describe the prepended worker code.
+    source = worker.content_bytes.rsplit(b"\n//# sourceMappingURL=", 1)[0]
+    content = NORMALIZER.read_bytes() + b"\n" + source
     fingerprint = sha256(content).hexdigest()[:12]
     # Give the modified worker a new URL, keeping Material's relative Lunr imports.
     worker.dest_uri = str(PurePosixPath(worker.src_uri).with_name(f"search.wiki-{fingerprint}.js"))
     worker.content_bytes = content
+    if source_map := files.get_file_from_path(worker.src_uri + ".map"):
+        files.remove(source_map)
+
+    if config.plugins["material/search"].config.lang == ["es"]:
+        # Material's worker only imports these two files for a Spanish index.
+        for file in list(files):
+            if file.src_uri.startswith(LUNR) and file.src_uri.removeprefix(LUNR) not in SPANISH_LUNR:
+                files.remove(file)
 
 
 def on_env(env, *, files, config):

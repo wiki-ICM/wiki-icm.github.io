@@ -1,0 +1,6 @@
+/.venv/
+/site/
+/.cache/plugin/social/assets/
+/.cache/plugin/social/manifest.json
+__pycache__/
+*.py[cod]
