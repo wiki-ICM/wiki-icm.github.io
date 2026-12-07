@@ -60,3 +60,44 @@ for (const [accented, plain] of [
   )), `No se resalta el término con su tilde para ${accented}`);
   console.log(`OK: ${accented} / ${plain} (${results.length} resultados, mismas coincidencias y orden)`);
 }
+
+const textOf = (html) => html.replace(/<[^>]*>/g, "");
+const folders = index.docs.filter(({ wikiCourse }) => wikiCourse?.url.startsWith("https://drive.google.com/"));
+const folderIDs = folders.map(({ location }) => new URL(location).pathname);
+assert.equal(new Set(folderIDs).size, folders.length, "Carpetas de Drive duplicadas");
+
+const [calculo] = await query("calculo i");
+assert.equal(textOf(calculo.title), "Cálculo I");
+assert.match(calculo.location, /^https:\/\/drive\.google\.com\/drive\/folders\//);
+assert.match(calculo.text, /Malla 2021 · Semestre 1; Malla 2025 · Semestre 1/);
+
+const [galois] = await query("TEORIA DE GALOIS");
+assert.equal(textOf(galois.title), "Teoría de Galois");
+assert.match(galois.text, /Material complementario · Licenciatura en Matemáticas · Álgebra/);
+
+const [electivo] = await query("ecuaciones diferenciales parciales y aplicaciones i");
+assert.equal(textOf(electivo.title), "Ecuaciones Diferenciales Parciales y Aplicaciones I");
+assert.match(electivo.text, /electivos obligatorios/);
+
+const alias = folders.find(({ title }) => title === "Elementos Finitos / Análisis Numérico III");
+assert.ok(alias, "No se conservaron ambos nombres de la carpeta compartida");
+for (const name of ["elementos finitos", "analisis numerico iii"]) {
+  const [result] = await query(name);
+  assert.equal(result.location, alias.location);
+}
+
+const [economia] = await query("economia");
+assert.equal(textOf(economia.title), "Economía");
+assert.match(economia.location, /^a12[15]\/$/);
+assert.match(economia.text, /Sin material disponible/);
+
+for (const [name, location] of [
+  ["malla 2025", "a125/"],
+  ["electivos", "electivos/"],
+  ["material complementario", "ot/"],
+]) {
+  const [page] = await query(name);
+  assert.equal(page.location, location);
+  assert.equal(page.wikiCourse, undefined);
+}
+console.log("OK: prioridad de asignaturas, contexto, carpetas agrupadas y páginas generales");

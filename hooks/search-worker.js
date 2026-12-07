@@ -20,10 +20,50 @@
     };
   }, { once: true });
 
+  const words = (value) => value.trim().replace(/\s+/g, " ");
+  let courseQuery = "";
   self.addEventListener("message", ({ data: message }) => {
     // Material's QUERY message: normalize before wildcard and query processing.
     if (message.type === 2) {
       message.data = normalize(message.data);
+      courseQuery = words(message.data).replace(/^"([^"]+)"$/, "$1");
     }
   });
+
+  const send = self.postMessage.bind(self);
+  self.postMessage = (message) => {
+    if (message.type === 3) {
+      // Prefer exact names, then partial course names, not incidental matches
+      // in the context. Keep Material's order inside each tier.
+      const exactCourses = [];
+      const exactPages = [];
+      const matchingCourses = [];
+      const others = [];
+      for (const group of message.data.items) {
+        const item = group[0];
+        const course = item.wikiCourse;
+        if (course) {
+          item.location = course.url;
+          if (course.names.some((name) => words(normalize(name)) === courseQuery)) {
+            exactCourses.push(group);
+            continue;
+          }
+          if (item.title.includes("<mark>")) {
+            matchingCourses.push(group);
+            continue;
+          }
+        } else {
+          const page = group.find((doc) => !doc.parent);
+          const title = page?.title.replace(/<[^>]*>/g, "");
+          if (title && words(normalize(title)) === courseQuery) {
+            exactPages.push(group);
+            continue;
+          }
+        }
+        others.push(group);
+      }
+      message.data.items = exactCourses.concat(exactPages, matchingCourses, others);
+    }
+    send(message);
+  };
 })();

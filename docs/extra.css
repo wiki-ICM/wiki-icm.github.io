@@ -15,6 +15,7 @@
   --wiki-radius: 6px;
   --wiki-content: 880px;
   --wiki-font: Inter, system-ui, sans-serif;
+  --wiki-drive-icon: url("assets/icons/google-drive.svg");
   --md-text-font-family: var(--wiki-font);
   --md-code-font-family: var(--wiki-font);
 }
@@ -249,7 +250,15 @@ body[data-md-color-scheme] {
   --wiki-link-icon: url("assets/icons/arrow-right.svg");
 }
 .wiki-course-row[href^="https://drive.google.com/"] {
-  --wiki-link-icon: url("assets/icons/google-drive.svg");
+  --wiki-link-icon: var(--wiki-drive-icon);
+}
+.md-search-result__link[href^="https://drive.google.com/"] .md-search-result__icon {
+  color: var(--wiki-accent);
+  --md-search-result-icon: var(--wiki-drive-icon);
+}
+.md-search-result__link[href^="https://drive.google.com/"] .md-search-result__icon::after {
+  width: 16px;
+  height: 16px;
 }
 
 .md-typeset a.wiki-home-card, .md-typeset a.course-link,
