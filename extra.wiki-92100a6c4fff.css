@@ -15,6 +15,7 @@
   --wiki-radius: 6px;
   --wiki-content: 880px;
   --wiki-font: Inter, system-ui, sans-serif;
+  --wiki-drive-icon: url("assets/icons/google-drive.svg");
   --md-text-font-family: var(--wiki-font);
   --md-code-font-family: var(--wiki-font);
 }
@@ -72,6 +73,8 @@ body[data-md-color-scheme] {
 
 .wiki-header {
   --wiki-focus: var(--wiki-header-focus);
+  --wiki-header-gutter: 20px;
+  --wiki-header-width: 1040px;
   position: relative;
   background: var(--wiki-header);
   color: var(--wiki-header-text);
@@ -79,10 +82,17 @@ body[data-md-color-scheme] {
 }
 
 .wiki-header .md-header__inner {
-  width: min(100% - 40px, 1040px);
+  position: relative;
+  width: min(100% - 2 * var(--wiki-header-gutter), var(--wiki-header-width));
   min-height: 62px;
   padding: 0;
   gap: 12px;
+}
+
+.wiki-header--home .md-header__inner {
+  width: auto;
+  max-width: none;
+  margin-inline: max(var(--wiki-header-gutter), (100% - var(--wiki-header-width)) / 2) var(--wiki-header-gutter);
 }
 
 .md-skip { display: none; }
@@ -107,26 +117,53 @@ body[data-md-color-scheme] {
 }
 
 .wiki-brand {
+  flex: none;
   gap: 10px;
-  margin-right: auto;
   font-size: 19px;
   font-weight: 600;
   white-space: nowrap;
 }
 
+.wiki-brand:not(:has(+ .wiki-header-sections)) { margin-inline-end: auto; }
 .wiki-brand:hover { color: var(--wiki-header-focus); }
-.wiki-brand img { width: 34px; height: auto; }
-.wiki-logo--on-light, .wiki-header .wiki-sun { display: none; }
-[data-md-color-scheme="wiki-dark"] .wiki-header .wiki-logo--on-light,
+.wiki-brand .wiki-mark { display: block; width: 34px; height: auto; color: var(--wiki-header-focus); }
+.wiki-header .wiki-sun { display: none; }
 [data-md-color-scheme="wiki-dark"] .wiki-header .wiki-sun { display: block; }
-[data-md-color-scheme="wiki-dark"] .wiki-header .wiki-logo--on-graphite,
 [data-md-color-scheme="wiki-dark"] .wiki-header .wiki-moon { display: none; }
 
 .wiki-header .wiki-control { min-width: 44px; margin: 0; padding: 0; opacity: 1; }
 .wiki-header .wiki-control svg { width: 21px; height: 21px; }
 .wiki-header .wiki-control:hover { background: var(--wiki-header-hover); }
-.wiki-header .wiki-search-open { display: none; }
+.wiki-header :is(.wiki-search-open, .wiki-menu-toggle) { display: none; }
 .wiki-header [hidden] { display: none; }
+
+.wiki-header-sections { display: flex; align-self: stretch; margin-inline: auto; }
+.wiki-quick-nav {
+  display: flex;
+  gap: clamp(14px, 2vw, 26px);
+}
+.wiki-quick-nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.wiki-quick-nav a:is(:hover, [aria-current]) { color: var(--wiki-header-focus); }
+
+@media (width >= 48em) {
+  .wiki-quick-nav a[aria-current]::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 8px;
+    height: 2px;
+    background: currentColor;
+  }
+}
 
 .wiki-header .md-search__overlay {
   background: color-mix(in srgb, var(--wiki-graphite) 48%, transparent);
@@ -198,11 +235,7 @@ body[data-md-color-scheme] {
 }
 
 .wiki-welcome { padding: 18px 0 30px; text-align: center; }
-.wiki-welcome img { display: block; width: 136px; height: auto; margin: 0 auto 14px; }
-.wiki-welcome .wiki-logo--on-graphite { display: none; }
-.wiki-welcome .wiki-logo--on-light { display: block; }
-[data-md-color-scheme="wiki-dark"] .wiki-welcome .wiki-logo--on-graphite { display: block; }
-[data-md-color-scheme="wiki-dark"] .wiki-welcome .wiki-logo--on-light { display: none; }
+.wiki-welcome .wiki-mark { display: block; width: 136px; height: auto; margin: 0 auto 14px; color: var(--wiki-accent); }
 .md-typeset .wiki-welcome h1 { margin-bottom: 10px; font-size: 40px; }
 .md-typeset .wiki-welcome p { margin: 0; }
 .md-typeset .wiki-welcome p + p { margin-top: 2px; }
@@ -216,7 +249,7 @@ body[data-md-color-scheme] {
 .curriculum-grid { gap: 24px; }
 
 .md-typeset a.wiki-home-card, .md-typeset a.course-link,
-.wiki-course-unavailable, .wiki-elective-area, .wiki-elective-free {
+.wiki-course-unavailable, .wiki-elective-area {
   border: 1px solid var(--wiki-border);
   border-radius: var(--wiki-radius);
   background: var(--wiki-surface);
@@ -234,7 +267,31 @@ body[data-md-color-scheme] {
 .md-typeset a.wiki-home-card { min-height: 96px; padding: 14px 20px; }
 .wiki-card-title { display: block; font-size: 19px; font-weight: 600; line-height: 1.35; }
 .wiki-card-description { display: block; margin-top: 3px; color: var(--wiki-muted); font-size: 14px; }
-.wiki-arrow { flex: none; color: var(--wiki-accent); }
+
+/* Decorative destination icons; CSS keeps them out of the link text and search index. */
+:is(.wiki-home-card, .wiki-course-row[href^="https://drive.google.com/"])::after {
+  content: "";
+  display: block;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  background-color: var(--wiki-accent);
+  mask: var(--wiki-link-icon) center / contain no-repeat;
+}
+.wiki-home-card {
+  --wiki-link-icon: url("assets/icons/arrow-right.svg");
+}
+.wiki-course-row[href^="https://drive.google.com/"] {
+  --wiki-link-icon: var(--wiki-drive-icon);
+}
+.md-search-result__link[href^="https://drive.google.com/"] .md-search-result__icon {
+  color: var(--wiki-accent);
+}
+.md-search-result__link[href^="https://drive.google.com/"] .md-search-result__icon::after {
+  width: 16px;
+  height: 16px;
+  mask: var(--wiki-drive-icon) center / contain no-repeat;
+}
 
 .md-typeset a.wiki-home-card, .md-typeset a.course-link,
 .md-typeset a.wiki-directory-link, .wiki-elective-links a {
@@ -308,7 +365,6 @@ body[data-md-color-scheme] {
   text-decoration: none;
 }
 .wiki-course-name { flex: 1 1 0; min-width: 0; overflow-wrap: break-word; }
-.wiki-course-row .wiki-arrow { font-size: 14px; }
 .md-typeset .wiki-course-unavailable { background: var(--wiki-bg); }
 .wiki-no-material {
   display: block;
@@ -357,9 +413,17 @@ body[data-md-color-scheme] {
   font-size: 15px;
 }
 .md-typeset .wiki-elective-links a:hover { color: var(--wiki-text); }
-.wiki-elective-free { margin-top: 4px; }
-.md-typeset .wiki-elective-free a { padding-inline: 16px; font-weight: 500; }
-.wiki-elective-free a::after { content: "→" / ""; color: var(--wiki-accent); }
+
+@media (min-width: 60em) {
+  /* Reserve the collapsed search slot; Material can expand over the bar. */
+  .wiki-header #wiki-search { flex: 0 0 11.7rem; }
+  .wiki-header .md-search { min-height: 2.4rem; }
+  .wiki-header .md-search__inner {
+    position: absolute;
+    inset-block-start: .2rem;
+    inset-inline-end: 0;
+  }
+}
 
 @media (max-width: 59.984375em) {
   .wiki-header .wiki-search-open { display: inline-flex; }
@@ -372,20 +436,64 @@ body[data-md-color-scheme] {
   }
 }
 
+@media (width < 48em) {
+  .wiki-header-sections { position: relative; align-self: center; margin-inline: 0 auto; }
+  .wiki-header .wiki-menu-toggle[data-ready] { display: inline-flex; }
+  .wiki-quick-nav {
+    display: none;
+    position: absolute;
+    z-index: 1;
+    inset-block-start: 100%;
+    inset-inline-start: 0;
+    flex-direction: column;
+    gap: 0;
+    min-inline-size: 160px;
+    padding: 4px 12px;
+    border: 1px solid var(--wiki-header-hover);
+    border-radius: var(--wiki-radius);
+    background: var(--wiki-header);
+  }
+  .wiki-menu-toggle[aria-expanded="true"] + .wiki-quick-nav { display: flex; }
+
+  .md-main__inner:has(.curriculum-grid) { width: calc(100% - 32px); }
+  .md-content__inner:has(.curriculum-grid) { padding-block: 20px 28px; }
+  .md-content__inner:has(.curriculum-grid) .wiki-crumbs { margin-bottom: 10px; }
+  .md-content__inner:has(.curriculum-grid) .wiki-note { margin-bottom: 8px; }
+  .wiki-year-selector {
+    margin: 10px 0 14px;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
+  }
+  .md-typeset .wiki-year-selector a {
+    flex: 1 0 auto;
+    min-inline-size: 56px;
+    padding-inline: 6px;
+    white-space: nowrap;
+  }
+  .curriculum-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .wiki-semester h2 { margin-bottom: 8px; padding-bottom: 6px; }
+  .md-typeset .curriculum-grid .wiki-course-row {
+    min-height: 44px;
+    padding: 7px 12px;
+    gap: 10px;
+  }
+  .curriculum-grid .wiki-course-name { overflow-wrap: anywhere; }
+}
+
 @media (max-width: 640px) {
-  .wiki-header .md-header__inner, .md-main__inner { width: calc(100% - 32px); }
+  .wiki-header { --wiki-header-gutter: 16px; }
+  .md-main__inner { width: calc(100% - 32px); }
   .wiki-header .md-header__inner { min-height: 58px; gap: 4px; }
   .wiki-brand { gap: 7px; font-size: 17px; }
-  .wiki-brand img { width: 29px; }
-  .md-typeset .wiki-year-selector a { font-size: 13px; }
+  .wiki-brand .wiki-mark { width: 29px; }
   .md-content__inner { padding: 24px 0 32px; }
   .md-typeset h1 { font-size: 28px; }
   .wiki-welcome { padding: 2px 0 20px; }
-  .wiki-welcome img { width: 104px; margin-bottom: 10px; }
+  .wiki-welcome .wiki-mark { width: 104px; margin-bottom: 10px; }
   .md-typeset .wiki-welcome h1 { margin-bottom: 7px; font-size: 36px; }
-  .wiki-home-grid, .curriculum-grid { grid-template-columns: minmax(0, 1fr); }
+  .wiki-home-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .wiki-complementary-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .wiki-home-grid { gap: 8px; }
   .md-typeset a.wiki-home-card { min-height: 68px; padding: 9px 13px; }
   .wiki-card-title { font-size: 18px; }
   .wiki-card-description { margin-top: 1px; }
