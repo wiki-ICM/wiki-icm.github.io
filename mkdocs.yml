@@ -68,7 +68,7 @@ extra_css:
   - extra.css
 
 extra:
-  wiki_version: "2.2"
+  wiki_version: "2.2.1"
   analytics:
     provider: google
     property: G-XTW4HZ64XJ
